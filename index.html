@@ -79,7 +79,7 @@
           </select>
         </div>
 
-        <button type="button" onclick="switchTab('account')" class="btn-gradient text-white text-[11px] font-bold px-3.5 py-1 rounded-full tracking-wide shadow">
+        <button type="button" onclick="switchTab('account')" class="btn-gradient text-white text-[11px] font-bold px-3.5 py-1 rounded-full tracking-wide shadow" data-i18n="accountBtn">
           ACCOUNT
         </button>
       </div>
@@ -98,10 +98,10 @@
       </div>
 
       <h1 class="font-gaming text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
-        FREE FIRE <br />
-        <span class="text-purple-600 dark:text-purple-400">SENSITIVITY SETTINGS</span> <br />
-        <span class="text-lg font-bold text-slate-600 dark:text-slate-300">FOR</span> <br />
-        <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 bg-clip-text text-transparent">ANDROID & IPHONE</span>
+        <span data-i18n="heroLine1">FREE FIRE</span> <br />
+        <span class="text-purple-600 dark:text-purple-400" data-i18n="heroLine2">SENSITIVITY SETTINGS</span> <br />
+        <span class="text-lg font-bold text-slate-600 dark:text-slate-300" data-i18n="heroFor">FOR</span> <br />
+        <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 bg-clip-text text-transparent" data-i18n="heroDevices">ANDROID & IPHONE</span>
       </h1>
 
       <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed px-2" data-i18n="heroSub">
@@ -120,38 +120,38 @@
 
       <div class="grid grid-cols-2 gap-2 mt-3">
         <a href="https://wa.me/918016112860?text=Hi%20drakXsensi,%20I%20need%20help%20with%20sensi%20pack" target="_blank" class="bg-slate-900 dark:bg-[#1e1438] text-white text-xs font-semibold py-2.5 rounded-full flex items-center justify-center gap-1.5 border border-purple-700/40">
-          <i class="fa-brands fa-whatsapp text-emerald-400"></i> WhatsApp Chat
+          <i class="fa-brands fa-whatsapp text-emerald-400"></i> <span data-i18n="waChat">WhatsApp Chat</span>
         </a>
         <button type="button" onclick="openFreeSensiModal()" class="bg-sky-500 text-white text-xs font-semibold py-2.5 rounded-full flex items-center justify-center gap-1.5 shadow">
-          <i class="fa-solid fa-bolt"></i> Free Generator
+          <i class="fa-solid fa-bolt"></i> <span data-i18n="freeGenBtn">Free Generator</span>
         </button>
       </div>
     </section>
 
     <section id="packsSection" class="space-y-4 pt-2">
       <div class="text-center space-y-1.5">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 text-[10px] font-bold tracking-widest uppercase">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 text-[10px] font-bold tracking-widest uppercase" data-i18n="premiumBadge">
           PREMIUM PACKS
         </span>
         <h2 class="text-2xl font-extrabold">
-          drakXsensi Sensi <span class="text-cyan-500">Packs</span>
+          <span data-i18n="packsHeadingPrefix">drakXsensi Sensi</span> <span class="text-cyan-500" data-i18n="packsHeadingSuffix">Packs</span>
         </h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400">
+        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="packsSub">
           Select your device category to unlock pro performance
         </p>
       </div>
 
       <div class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-1">
-        <button type="button" onclick="filterCategory('all')" id="cat-all" class="cat-btn btn-gradient text-white text-xs font-bold px-4 py-2 rounded-xl shadow">
+        <button type="button" onclick="filterCategory('all')" id="cat-all" class="cat-btn btn-gradient text-white text-xs font-bold px-4 py-2 rounded-xl shadow" data-i18n="catAll">
           All Products
         </button>
-        <button type="button" onclick="filterCategory('android')" id="cat-android" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl">
+        <button type="button" onclick="filterCategory('android')" id="cat-android" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl" data-i18n="catAndroid">
           Android
         </button>
-        <button type="button" onclick="filterCategory('ios')" id="cat-ios" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl">
+        <button type="button" onclick="filterCategory('ios')" id="cat-ios" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl" data-i18n="catIos">
           iOS
         </button>
-        <button type="button" onclick="filterCategory('booster')" id="cat-booster" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl">
+        <button type="button" onclick="filterCategory('booster')" id="cat-booster" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl" data-i18n="catBooster">
           FPS Boost
         </button>
       </div>
@@ -164,16 +164,16 @@
         🛟
       </div>
       <div class="flex-1">
-        <h3 class="font-bold text-base">24×7 Support</h3>
+        <h3 class="font-bold text-base" data-i18n="supportTitle">24×7 Support</h3>
         <p class="text-xs text-slate-500 dark:text-slate-300 mt-0.5">
-          Koi bhi dikkat ho to WhatsApp pe seedha baat karo:
+          <span data-i18n="supportDesc">Need instant help? Message us directly on WhatsApp:</span>
           <a href="https://wa.me/918016112860" target="_blank" class="text-purple-500 font-bold underline">+91 80161 12860</a>
         </p>
       </div>
     </section>
 
-    <footer class="text-center text-[11px] text-slate-500 dark:text-slate-400 px-3 pb-4 leading-relaxed">
-      © 2026 drakXsensi • Independent sensitivity guides, videos aur phone optimizer store. Garena ya kisi game company se juda nahi.
+    <footer class="text-center text-[11px] text-slate-500 dark:text-slate-400 px-3 pb-4 leading-relaxed" data-i18n="footerText">
+      © 2026 drakXsensi • Independent sensitivity guides, videos and phone optimizer store. Not affiliated with Garena or any game publisher.
     </footer>
   </main>
 
@@ -181,18 +181,18 @@
   <main id="view-account" class="hidden max-w-md mx-auto px-3.5 pt-4 space-y-4">
     <div id="authSection" class="rounded-3xl bg-white dark:bg-[#170d2b] border border-slate-200 dark:border-purple-800/60 p-5 space-y-4 shadow-lg">
       <div class="text-center">
-        <h2 class="text-xl font-extrabold">drakXsensi Account</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Login karke apne packs aur wallet manage karein</p>
+        <h2 class="text-xl font-extrabold" data-i18n="authTitle">drakXsensi Account</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="authSub">Sign in to manage your packs and wallet</p>
       </div>
       <div id="authStatusMsg" class="hidden text-xs font-semibold text-center rounded-xl p-2.5 bg-purple-500/15 text-purple-300 border border-purple-500/30"></div>
       <div class="space-y-3">
-        <input id="authName" type="text" placeholder="Aapka Naam (Signup ke liye)" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
-        <input id="authPhone" type="tel" placeholder="WhatsApp Number" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
-        <input id="authEmail" type="email" placeholder="Email ID" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
-        <input id="authPass" type="password" placeholder="Password" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
+        <input id="authName" type="text" data-i18n-placeholder="phName" placeholder="Your Name (for signup)" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
+        <input id="authPhone" type="tel" data-i18n-placeholder="phPhone" placeholder="WhatsApp Number" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
+        <input id="authEmail" type="email" data-i18n-placeholder="phEmail" placeholder="Email Address" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
+        <input id="authPass" type="password" data-i18n-placeholder="phPass" placeholder="Password" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="button" id="btnLogin" onclick="loginUser()" class="btn-gradient text-white font-bold py-2.5 rounded-xl text-sm active:scale-95 transition">Login</button>
-          <button type="button" id="btnSignup" onclick="registerUser()" class="bg-indigo-600 text-white font-bold py-2.5 rounded-xl text-sm active:scale-95 transition">Create Account</button>
+          <button type="button" id="btnLogin" onclick="loginUser()" class="btn-gradient text-white font-bold py-2.5 rounded-xl text-sm active:scale-95 transition" data-i18n="loginBtn">Login</button>
+          <button type="button" id="btnSignup" onclick="registerUser()" class="bg-indigo-600 text-white font-bold py-2.5 rounded-xl text-sm active:scale-95 transition" data-i18n="signupBtn">Create Account</button>
         </div>
       </div>
     </div>
@@ -210,10 +210,10 @@
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5 mt-4">
-          <button type="button" id="adminToggleBtn" onclick="toggleAdminPanel()" class="bg-indigo-600 text-white font-bold py-2.5 rounded-xl text-xs">
-            Admin panel
+          <button type="button" id="adminToggleBtn" onclick="toggleAdminPanel()" class="bg-indigo-600 text-white font-bold py-2.5 rounded-xl text-xs" data-i18n="adminPanelBtn">
+            Admin Panel
           </button>
-          <button type="button" onclick="logoutUser()" class="bg-rose-500 text-white font-bold py-2.5 rounded-xl text-xs">
+          <button type="button" onclick="logoutUser()" class="bg-rose-500 text-white font-bold py-2.5 rounded-xl text-xs" data-i18n="logoutBtn">
             Logout
           </button>
         </div>
@@ -221,35 +221,106 @@
 
       <div class="rounded-3xl bg-white dark:bg-[#170d2b] border border-slate-200 dark:border-purple-800/60 p-4 space-y-3 shadow-lg">
         <div class="flex items-center gap-2 font-bold text-base">
-          <span>💰</span> <span>Wallet</span>
+          <span>💰</span> <span data-i18n="walletTitle">Wallet</span>
         </div>
         <div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Aapka balance</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="walletBalanceLabel">Available Balance</p>
           <p id="walletBalanceDisplay" class="text-3xl font-extrabold text-purple-600 dark:text-purple-300 mt-0.5">₹0</p>
         </div>
         <div class="space-y-2">
-          <label class="text-xs text-slate-500 dark:text-slate-300 block">Kitne paise add karne hain (₹)</label>
-          <input id="walletAddInput" type="number" placeholder="Jaise 100" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
-          <button type="button" onclick="openWalletPayment()" class="w-full btn-gradient text-white font-bold py-3 rounded-xl text-sm shadow-lg">
-            Aage badho
+          <label class="text-xs text-slate-500 dark:text-slate-300 block" data-i18n="walletAddLabel">Amount to add (₹)</label>
+          <input id="walletAddInput" type="number" data-i18n-placeholder="phWalletAmt" placeholder="e.g. 100" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
+          <button type="button" onclick="openWalletPayment()" class="w-full btn-gradient text-white font-bold py-3 rounded-xl text-sm shadow-lg" data-i18n="proceedBtn">
+            Proceed
           </button>
         </div>
       </div>
 
       <div class="rounded-3xl bg-white dark:bg-[#170d2b] border border-slate-200 dark:border-purple-800/60 p-4 space-y-3 shadow-lg">
-        <h3 class="font-bold text-sm">📦 Mere Orders & Payments</h3>
+        <h3 class="font-bold text-sm" data-i18n="ordersHeading">📦 My Orders & Payments</h3>
         <div id="userOrdersList" class="space-y-2 text-xs text-slate-500 dark:text-slate-400">
-          Abhi koi order nahi hai.
+          No orders yet.
         </div>
       </div>
 
-      <div id="adminPanelBox" class="hidden rounded-3xl bg-slate-900 text-white border border-fuchsia-500/50 p-4 space-y-3 shadow-2xl">
+      <!-- ADMIN PANEL: UTR + PACK EDITOR -->
+      <div id="adminPanelBox" class="hidden rounded-3xl bg-slate-900 text-white border border-fuchsia-500/50 p-4 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-sm text-fuchsia-400">🛡️ Admin Panel — UTR Verification</h3>
+          <h3 class="font-bold text-sm text-fuchsia-400" data-i18n="adminUtrTitle">🛡️ Admin Panel — UTR Verification</h3>
           <span class="text-[10px] bg-fuchsia-500/20 text-fuchsia-300 px-2 py-0.5 rounded-full">drakXsensi</span>
         </div>
         <div id="adminOrdersList" class="space-y-2.5 text-xs">
           Loading pending UTR requests...
+        </div>
+
+        <div class="pt-3 border-t border-slate-700 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-cyan-400" data-i18n="adminPackEditorTitle">✏️ Edit / Add Sensi Packs</h4>
+            <button type="button" onclick="resetAdminEditor()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-cyan-300 px-2.5 py-1 rounded-lg border border-cyan-500/30">
+              + New Pack
+            </button>
+          </div>
+
+          <div id="adminPackList" class="space-y-2 text-xs"></div>
+
+          <div class="rounded-2xl bg-slate-800/90 border border-purple-700/50 p-3 space-y-2.5 text-xs">
+            <p id="editorModeLabel" class="font-bold text-purple-300">Editing Pack</p>
+            <input id="editPackId" type="hidden" />
+
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">Pack Name</label>
+              <input id="editPackTitle" type="text" placeholder="drakXsensi Android Pro Pack" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">Subtitle</label>
+              <input id="editPackSubtitle" type="text" placeholder="Fast drag headshot sensitivity" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white outline-none" />
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] text-slate-300 mb-1">Price (₹)</label>
+                <input id="editPackPrice" type="number" placeholder="249" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-300 mb-1">Old Price (₹)</label>
+                <input id="editPackOldPrice" type="number" placeholder="498" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-300 mb-1">Discount Tag</label>
+                <input id="editPackSave" type="text" placeholder="SAVE 50%" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-white outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-slate-300 mb-1">Category</label>
+                <select id="editPackCategory" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-white outline-none">
+                  <option value="android">Android</option>
+                  <option value="ios">iOS</option>
+                  <option value="booster">FPS Boost</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-300 mb-1">Tier Badge</label>
+                <input id="editPackTier" type="text" placeholder="Premium" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-white outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">Photo URLs (comma se alag karein)</label>
+              <textarea id="editPackImages" rows="2" placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white outline-none"></textarea>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="saveAdminProduct()" class="flex-1 btn-gradient text-white font-bold py-2.5 rounded-xl text-xs">
+                Save Pack Changes
+              </button>
+              <button type="button" onclick="deleteAdminProduct()" id="deletePackBtn" class="hidden bg-rose-600 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs">
+                Delete
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -260,7 +331,7 @@
     <div class="bg-white dark:bg-[#180d2e] border border-purple-500/40 w-full max-w-md rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-purple-500">Instant UPI Checkout</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-purple-500" data-i18n="payCheckoutTag">Instant UPI Checkout</span>
           <h3 id="payModalTitle" class="font-extrabold text-lg">drakXsensi Pack</h3>
         </div>
         <button type="button" onclick="closeModal('paymentModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-purple-900/60 flex items-center justify-center">✕</button>
@@ -268,7 +339,7 @@
 
       <div class="rounded-2xl bg-purple-500/10 border border-purple-500/30 p-3.5 flex items-center justify-between">
         <div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-300">Payable Amount</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-300" data-i18n="payableLabel">Payable Amount</p>
           <p id="payAmountText" class="text-2xl font-extrabold text-purple-600 dark:text-purple-300">₹249</p>
         </div>
         <div class="text-right">
@@ -280,13 +351,13 @@
       </div>
 
       <div class="space-y-2">
-        <p class="text-xs font-bold text-slate-600 dark:text-slate-300">1. App chunein (Tap karte hi app khulega):</p>
+        <p class="text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="step1App">1. Choose UPI App:</p>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="launchUpiApp('fampay')" class="flex items-center gap-2.5 p-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 active:scale-95 transition">
             <div class="w-8 h-8 rounded-xl bg-amber-500 text-black font-extrabold flex items-center justify-center text-xs">Fam</div>
             <div class="text-left">
               <p class="text-xs font-extrabold">FamPay</p>
-              <p class="text-[10px] text-slate-400">Direct Pay</p>
+              <p class="text-[10px] text-slate-400">UPI Pay</p>
             </div>
           </button>
 
@@ -294,7 +365,7 @@
             <div class="w-8 h-8 rounded-xl bg-sky-500 text-white font-extrabold flex items-center justify-center text-xs">Pay</div>
             <div class="text-left">
               <p class="text-xs font-extrabold">Paytm</p>
-              <p class="text-[10px] text-slate-400">Direct Pay</p>
+              <p class="text-[10px] text-slate-400">UPI Pay</p>
             </div>
           </button>
 
@@ -302,7 +373,7 @@
             <div class="w-8 h-8 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center text-xs">Pe</div>
             <div class="text-left">
               <p class="text-xs font-extrabold">PhonePe</p>
-              <p class="text-[10px] text-slate-400">Direct Pay</p>
+              <p class="text-[10px] text-slate-400">UPI Pay</p>
             </div>
           </button>
 
@@ -310,17 +381,17 @@
             <div class="w-8 h-8 rounded-xl bg-emerald-500 text-white font-extrabold flex items-center justify-center text-xs">G</div>
             <div class="text-left">
               <p class="text-xs font-extrabold">GPay</p>
-              <p class="text-[10px] text-slate-400">Direct Pay</p>
+              <p class="text-[10px] text-slate-400">UPI Pay</p>
             </div>
           </button>
         </div>
       </div>
 
       <div class="space-y-2 pt-2 border-t border-slate-200 dark:border-purple-800/60">
-        <p class="text-xs font-bold text-slate-600 dark:text-slate-300">2. Payment ke baad 12-digit UTR Number dalein:</p>
-        <input id="utrInput" type="text" maxlength="16" placeholder="Enter 12-digit UTR / Ref No." class="w-full rounded-xl bg-slate-100 dark:bg-[#241442] border border-purple-500/40 px-3.5 py-2.5 text-sm font-mono outline-none" />
-        <input id="buyerWhatsappInput" type="tel" placeholder="Aapka WhatsApp Number (Delivery ke liye)" class="w-full rounded-xl bg-slate-100 dark:bg-[#241442] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
-        <button type="button" onclick="submitUtrPayment()" class="w-full btn-gradient text-white font-bold py-3 rounded-2xl text-sm shadow-lg active:scale-98 transition">
+        <p class="text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="step2Utr">2. Enter 12-digit UTR after payment:</p>
+        <input id="utrInput" type="text" maxlength="16" data-i18n-placeholder="phUtr" placeholder="Enter 12-digit UTR / Ref No." class="w-full rounded-xl bg-slate-100 dark:bg-[#241442] border border-purple-500/40 px-3.5 py-2.5 text-sm font-mono outline-none" />
+        <input id="buyerWhatsappInput" type="tel" data-i18n-placeholder="phBuyerWa" placeholder="Your WhatsApp Number (for delivery)" class="w-full rounded-xl bg-slate-100 dark:bg-[#241442] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
+        <button type="button" onclick="submitUtrPayment()" class="w-full btn-gradient text-white font-bold py-3 rounded-2xl text-sm shadow-lg active:scale-98 transition" data-i18n="submitUtrBtn">
           ✅ Submit UTR & Verify Order
         </button>
       </div>
@@ -331,19 +402,19 @@
   <div id="freeSensiModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="bg-white dark:bg-[#180d2e] border border-purple-500/40 w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg">⚡ Free AI Sensi Generator</h3>
+        <h3 class="font-extrabold text-lg" data-i18n="freeGenTitle">⚡ Free AI Sensi Generator</h3>
         <button type="button" onclick="closeModal('freeSensiModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-purple-900/60 flex items-center justify-center">✕</button>
       </div>
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div>
-          <label class="font-semibold block mb-1">Device Type</label>
+          <label class="font-semibold block mb-1" data-i18n="deviceLabel">Device Type</label>
           <select id="genDevice" class="w-full rounded-xl bg-slate-100 dark:bg-[#241442] p-2.5 border border-purple-700/40">
             <option value="android">Android</option>
             <option value="ios">iPhone / iOS</option>
           </select>
         </div>
         <div>
-          <label class="font-semibold block mb-1">RAM / Performance</label>
+          <label class="font-semibold block mb-1" data-i18n="ramLabel">RAM / Performance</label>
           <select id="genRam" class="w-full rounded-xl bg-slate-100 dark:bg-[#241442] p-2.5 border border-purple-700/40">
             <option value="low">2GB - 4GB RAM</option>
             <option value="mid">6GB - 8GB RAM</option>
@@ -351,7 +422,7 @@
           </select>
         </div>
       </div>
-      <button type="button" onclick="generateFreeSensi()" class="w-full btn-gradient text-white font-bold py-3 rounded-xl text-sm">
+      <button type="button" onclick="generateFreeSensi()" class="w-full btn-gradient text-white font-bold py-3 rounded-xl text-sm" data-i18n="genBtn">
         Generate Sensitivity
       </button>
       <div id="genResultBox" class="hidden rounded-2xl bg-purple-500/10 border border-purple-500/30 p-3.5 space-y-2 text-xs">
@@ -361,7 +432,7 @@
           <div class="bg-white/60 dark:bg-[#120824] p-2 rounded-lg">2x Scope: <span id="s2x" class="text-fuchsia-500">176</span></div>
           <div class="bg-white/60 dark:bg-[#120824] p-2 rounded-lg">4x Scope: <span id="s4x" class="text-fuchsia-500">168</span></div>
         </div>
-        <p class="text-[11px] text-center text-slate-400">Pro Headshot + DPI + Fire Button Size ke liye Premium Pack lein!</p>
+        <p class="text-[11px] text-center text-slate-400" data-i18n="genUpsell">Get a Premium Pack for full DPI, fire button size & pro headshot presets.</p>
       </div>
     </div>
   </div>
@@ -376,11 +447,11 @@
     <div class="max-w-md mx-auto grid grid-cols-2 gap-2">
       <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center py-1.5 rounded-2xl border-2 border-purple-500 bg-purple-500/10 text-purple-600 dark:text-purple-300 font-bold text-xs">
         <i class="fa-solid fa-house text-sm mb-0.5"></i>
-        <span>Home</span>
+        <span data-i18n="navHome">Home</span>
       </button>
       <button type="button" onclick="switchTab('account')" id="nav-account" class="flex flex-col items-center justify-center py-1.5 rounded-2xl border border-transparent text-slate-500 dark:text-slate-400 font-bold text-xs">
         <i class="fa-solid fa-user text-sm mb-0.5"></i>
-        <span>Account</span>
+        <span data-i18n="navAccount">Account</span>
       </button>
     </div>
   </nav>
@@ -390,7 +461,7 @@
     const UPI_ID = "8016112860-3@ybl";
     const MERCHANT_NAME = "drakXsensi";
 
-    const products = [
+    const defaultProducts = [
       {
         id: "dx-android-basic",
         category: "android",
@@ -457,15 +528,238 @@
       }
     ];
 
-    let currentCurrency = "INR";
+    const translations = {
+      en: {
+        freeSensi: "FREE SENSI",
+        accountBtn: "ACCOUNT",
+        heroBadge: "AI POWERED FREE FIRE SENSITIVITY",
+        heroLine1: "FREE FIRE",
+        heroLine2: "SENSITIVITY SETTINGS",
+        heroFor: "FOR",
+        heroDevices: "ANDROID & IPHONE",
+        heroSub: "Improve your aim, drag control and headshot consistency with drakXsensi. Trusted by 1700+ competitive players.",
+        getSensiBtn: "Get drakXsensi Sensi",
+        findPackBtn: "Find Your Perfect AI Pack",
+        waChat: "WhatsApp Chat",
+        freeGenBtn: "Free Generator",
+        premiumBadge: "PREMIUM PACKS",
+        packsHeadingPrefix: "drakXsensi Sensi",
+        packsHeadingSuffix: "Packs",
+        packsSub: "Select your device category to unlock pro performance",
+        catAll: "All Products",
+        catAndroid: "Android",
+        catIos: "iOS",
+        catBooster: "FPS Boost",
+        swipeHint: "Swipe for more images →",
+        priceLabel: "PRICE",
+        promoNote: "Current promotional pricing. Future versions may cost more.",
+        buyNowBtn: "BUY NOW",
+        moreDetailsBtn: "MORE DETAILS",
+        supportTitle: "24×7 Support",
+        supportDesc: "Need instant help? Message us directly on WhatsApp:",
+        footerText: "© 2026 drakXsensi • Independent sensitivity guides, videos and phone optimizer store. Not affiliated with Garena or any game publisher.",
+        authTitle: "drakXsensi Account",
+        authSub: "Sign in to manage your packs and wallet",
+        phName: "Your Name (for signup)",
+        phPhone: "WhatsApp Number",
+        phEmail: "Email Address",
+        phPass: "Password",
+        loginBtn: "Login",
+        signupBtn: "Create Account",
+        adminPanelBtn: "Admin Panel",
+        logoutBtn: "Logout",
+        walletTitle: "Wallet",
+        walletBalanceLabel: "Available Balance",
+        walletAddLabel: "Amount to add (₹)",
+        phWalletAmt: "e.g. 100",
+        proceedBtn: "Proceed",
+        ordersHeading: "📦 My Orders & Payments",
+        noOrdersText: "No orders yet.",
+        adminUtrTitle: "🛡️ Admin Panel — UTR Verification",
+        adminPackEditorTitle: "✏️ Edit / Add Sensi Packs",
+        payCheckoutTag: "Instant UPI Checkout",
+        payableLabel: "Payable Amount",
+        step1App: "1. Choose UPI App:",
+        step2Utr: "2. Enter 12-digit UTR after payment:",
+        phUtr: "Enter 12-digit UTR / Ref No.",
+        phBuyerWa: "Your WhatsApp Number (for delivery)",
+        submitUtrBtn: "✅ Submit UTR & Verify Order",
+        freeGenTitle: "⚡ Free AI Sensi Generator",
+        deviceLabel: "Device Type",
+        ramLabel: "RAM / Performance",
+        genBtn: "Generate Sensitivity",
+        genUpsell: "Get a Premium Pack for full DPI, fire button size & pro headshot presets.",
+        navHome: "Home",
+        navAccount: "Account"
+      },
+      hi: {
+        freeSensi: "फ्री सेंसी",
+        accountBtn: "अकाउंट",
+        heroBadge: "AI पावर्ड फ्री फायर सेंसिटिविटी",
+        heroLine1: "फ्री फायर",
+        heroLine2: "सेंसिटिविटी सेटिंग्स",
+        heroFor: "के लिए",
+        heroDevices: "एंड्रॉयड और आईफोन",
+        heroSub: "drakXsensi के साथ अपना एम, ड्रैग कंट्रोल और हेडशॉट बेहतर बनाएं। 1700+ प्लेयर्स का भरोसा।",
+        getSensiBtn: "drakXsensi सेंसी लें",
+        findPackBtn: "अपना बेस्ट AI पैक चुनें",
+        waChat: "व्हाट्सएप चैट",
+        freeGenBtn: "फ्री जनरेटर",
+        premiumBadge: "प्रीमियम पैक्स",
+        packsHeadingPrefix: "drakXsensi सेंसी",
+        packsHeadingSuffix: "पैक्स",
+        packsSub: "बेहतर परफॉर्मेंस के लिए अपनी डिवाइस कैटेगरी चुनें",
+        catAll: "सभी प्रोडक्ट्स",
+        catAndroid: "एंड्रॉयड",
+        catIos: "आईफोन",
+        catBooster: "FPS बूस्ट",
+        swipeHint: "अधिक फोटो के लिए स्वाइप करें →",
+        priceLabel: "कीमत",
+        promoNote: "यह प्रमोशनल ऑफर प्राइस है। आगे वर्जन में कीमत बढ़ सकती है।",
+        buyNowBtn: "अभी खरीदें",
+        moreDetailsBtn: "और जानकारी",
+        supportTitle: "24×7 सपोर्ट",
+        supportDesc: "मदद के लिए सीधे व्हाट्सएप पर मैसेज करें:",
+        footerText: "© 2026 drakXsensi • सेंसिटिविटी गाइड और फोन ऑप्टिमाइज़र स्टोर। Garena या किसी गेम कंपनी से संबद्ध नहीं।",
+        authTitle: "drakXsensi अकाउंट",
+        authSub: "अपने पैक्स और वॉलेट को मैनेज करने के लिए लॉगिन करें",
+        phName: "आपका नाम (साइनअप के लिए)",
+        phPhone: "व्हाट्सएप नंबर",
+        phEmail: "ईमेल आईडी",
+        phPass: "पासवर्ड",
+        loginBtn: "लॉगिन",
+        signupBtn: "अकाउंट बनाएं",
+        adminPanelBtn: "एडमिन पैनल",
+        logoutBtn: "लॉगआउट",
+        walletTitle: "वॉलेट",
+        walletBalanceLabel: "उपलब्ध बैलेंस",
+        walletAddLabel: "कितने रुपये जोड़ने हैं (₹)",
+        phWalletAmt: "जैसे 100",
+        proceedBtn: "आगे बढ़ें",
+        ordersHeading: "📦 मेरे ऑर्डर्स और पेमेंट्स",
+        noOrdersText: "अभी कोई ऑर्डर नहीं है।",
+        adminUtrTitle: "🛡️ एडमिन पैनल — UTR वेरिफिकेशन",
+        adminPackEditorTitle: "✏️ सेंसी पैक्स एडिट / जोड़ें",
+        payCheckoutTag: "इंस्टेंट UPI चेकआउट",
+        payableLabel: "देय राशि",
+        step1App: "1. UPI ऐप चुनें:",
+        step2Utr: "2. पेमेंट के बाद 12-अंकों का UTR नंबर डालें:",
+        phUtr: "12-अंकों का UTR / रेफ नंबर डालें",
+        phBuyerWa: "आपका व्हाट्सएप नंबर (डिलीवरी के लिए)",
+        submitUtrBtn: "✅ UTR सबमिट करें और ऑर्डर वेरिफाई करें",
+        freeGenTitle: "⚡ फ्री AI सेंसी जनरेटर",
+        deviceLabel: "डिवाइस टाइप",
+        ramLabel: "RAM / परफॉर्मेंस",
+        genBtn: "सेंसिटिविटी बनाएं",
+        genUpsell: "पूरा DPI, फायर बटन साइज और प्रो हेडशॉट के लिए प्रीमियम पैक लें।",
+        navHome: "होम",
+        navAccount: "अकाउंट"
+      },
+      ne: {
+        freeSensi: "फ्री सेन्सी",
+        accountBtn: "अकाउन्ट",
+        heroBadge: "AI पावर्ड फ्री फायर सेन्सिटिभिटी",
+        heroLine1: "फ्री फायर",
+        heroLine2: "सेन्सिटिभिटी सेटिङ्स",
+        heroFor: "को लागि",
+        heroDevices: "एन्ड्रोइड र आइफोन",
+        heroSub: "drakXsensi मार्फत आफ्नो एम, ड्र्याग कन्ट्रोल र हेडसट अझ सुधार गर्नुहोस्।",
+        getSensiBtn: "drakXsensi सेन्सी लिनुहोस्",
+        findPackBtn: "आफ्नो बेस्ट AI प्याक छान्नुहोस्",
+        waChat: "ह्वाट्सएप च्याट",
+        freeGenBtn: "फ्री जेनेरेटर",
+        premiumBadge: "प्रिमियम प्याक्स",
+        packsHeadingPrefix: "drakXsensi सेन्सी",
+        packsHeadingSuffix: "प्याक्स",
+        packsSub: "प्रो पर्फर्मेन्सका लागि डिभाइस क्याटेगोरी छान्नुहोस्",
+        catAll: "सबै प्रोडक्ट्स",
+        catAndroid: "एन्ड्रोइड",
+        catIos: "आइफोन",
+        catBooster: "FPS बुस्ट",
+        swipeHint: "थप फोटोका लागि स्वाइप गर्नुहोस् →",
+        priceLabel: "मूल्य",
+        promoNote: "हाल प्रमोशनल मूल्य लागू छ। भविष्यमा मूल्य परिवर्तन हुन सक्छ।",
+        buyNowBtn: "अहिले किन्नुहोस्",
+        moreDetailsBtn: "थप विवरण",
+        supportTitle: "24×7 सपोर्ट",
+        supportDesc: "सहायताका लागि सिधै ह्वाट्सएपमा म्यासेज गर्नुहोस्:",
+        footerText: "© 2026 drakXsensi • सेन्सिटिभिटी गाइड र फोन अप्टिमाइजर स्टोर। Garena सँग सम्बन्धित छैन।",
+        authTitle: "drakXsensi अकाउन्ट",
+        authSub: "प्याक र वालेट व्यवस्थापन गर्न लगइन गर्नुहोस्",
+        phName: "तपाईंको नाम (साइनअपका लागि)",
+        phPhone: "ह्वाट्सएप नम्बर",
+        phEmail: "इमेल आईडी",
+        phPass: "पासवर्ड",
+        loginBtn: "लगइन",
+        signupBtn: "अकाउन्ट बनाउनुहोस्",
+        adminPanelBtn: "एडमिन प्यानल",
+        logoutBtn: "लगआउट",
+        walletTitle: "वालेट",
+        walletBalanceLabel: "उपलब्ध ब्यालेन्स",
+        walletAddLabel: "थप्नुपर्ने रकम (₹)",
+        phWalletAmt: "जस्तै 100",
+        proceedBtn: "अगाडि बढ्नुहोस्",
+        ordersHeading: "📦 मेरा अर्डर र भुक्तानीहरू",
+        noOrdersText: "अहिलेसम्म कुनै अर्डर छैन।",
+        adminUtrTitle: "🛡️ एडमिन प्यानल — UTR प्रमाणिकरण",
+        adminPackEditorTitle: "✏️ सेन्सी प्याक्स सम्पादन / थप्नुहोस्",
+        payCheckoutTag: "तत्काल UPI चेकआउट",
+        payableLabel: "तिर्नुपर्ने रकम",
+        step1App: "1. UPI एप छान्नुहोस्:",
+        step2Utr: "2. भुक्तानीपछि 12-अङ्कको UTR नम्बर राख्नुहोस्:",
+        phUtr: "12-अङ्कको UTR / रेफ नम्बर राख्नुहोस्",
+        phBuyerWa: "तपाईंको ह्वाट्सएप नम्बर (डेलिभरीका लागि)",
+        submitUtrBtn: "✅ UTR बुझाउनुहोस् र अर्डर प्रमाणित गर्नुहोस्",
+        freeGenTitle: "⚡ फ्री AI सेन्सी जेनेरेटर",
+        deviceLabel: "डिभाइस प्रकार",
+        ramLabel: "RAM / पर्फर्मेन्स",
+        genBtn: "सेन्सिटिभिटी बनाउनुहोस्",
+        genUpsell: "पूरा DPI, फायर बटन साइज र प्रो हेडसटका लागि प्रिमियम प्याक लिनुहोस्।",
+        navHome: "होम",
+        navAccount: "अकाउन्ट"
+      }
+    };
+
+    let currentLang = localStorage.getItem("dx_lang") || "en";
+    let currentCurrency = localStorage.getItem("dx_curr") || "INR";
     let currentCategory = "all";
     let currentSlideIndex = {};
     let selectedPaymentItem = { title: "", amountINR: 0, type: "pack" };
     let currentUser = JSON.parse(localStorage.getItem("dx_user") || "null");
     let localOrders = JSON.parse(localStorage.getItem("dx_orders") || "[]");
+    let products = JSON.parse(localStorage.getItem("dx_products") || "null") || JSON.parse(JSON.stringify(defaultProducts));
     let fbAuth = null;
     let fbDb = null;
     let fbModals = null;
+
+    function tText(key) {
+      return (translations[currentLang] && translations[currentLang][key]) || translations.en[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = translations[lang] ? lang : "en";
+      localStorage.setItem("dx_lang", currentLang);
+      const sel = document.getElementById("langSelect");
+      if (sel) sel.value = currentLang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[currentLang][key]) el.innerText = translations[currentLang][key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+      });
+
+      renderProducts();
+      renderAdminPackList();
+      loadOrders();
+    }
+
+    function changeLanguage(lang) {
+      applyLanguage(lang);
+    }
 
     function setAuthStatus(msg, isError = false) {
       const el = document.getElementById("authStatusMsg");
@@ -476,13 +770,15 @@
     }
 
     function formatPrice(inr) {
-      if (currentCurrency === "NPR") return `रू ${Math.round(inr * 1.6)}`;
-      if (currentCurrency === "USD") return `$${(inr / 84).toFixed(2)}`;
-      return `₹${inr}`;
+      const num = Number(inr) || 0;
+      if (currentCurrency === "NPR") return `रू ${Math.round(num * 1.6)}`;
+      if (currentCurrency === "USD") return `$${(num / 84).toFixed(2)}`;
+      return `₹${num}`;
     }
 
     function formatUsdApprox(inr) {
-      return `≈ $${(inr / 84).toFixed(2)} USD`;
+      const num = Number(inr) || 0;
+      return `≈ $${(num / 84).toFixed(2)} USD`;
     }
 
     function renderProducts() {
@@ -491,20 +787,24 @@
 
       container.innerHTML = filtered.map(p => {
         const idx = currentSlideIndex[p.id] || 0;
-        const totalImgs = p.images.length;
+        const imgs = Array.isArray(p.images) && p.images.length ? p.images : [defaultProducts[0].images[0]];
+        const safeIdx = idx % imgs.length;
+        const totalImgs = imgs.length;
+        const pills = Array.isArray(p.pills) && p.pills.length ? p.pills : defaultProducts[0].pills;
+
         return `
           <div class="rounded-3xl bg-white dark:bg-[#170d2b] border border-slate-200 dark:border-purple-800/60 overflow-hidden shadow-xl transition">
             <div class="relative h-60 bg-slate-900">
-              <img src="${p.images[idx]}" alt="${p.title}" class="w-full h-full object-cover" />
+              <img src="${imgs[safeIdx]}" alt="${p.title}" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#170d2b] via-transparent to-black/30"></div>
 
               <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                <span class="bg-black/70 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full">${p.badge}</span>
-                <span class="bg-rose-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">${p.tier}</span>
+                <span class="bg-black/70 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full">${p.badge || p.category}</span>
+                <span class="bg-rose-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">${p.tier || "Pro"}</span>
               </div>
 
               <span class="absolute top-3 right-3 bg-black/70 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
-                ${idx + 1}/${totalImgs}
+                ${safeIdx + 1}/${totalImgs}
               </span>
 
               ${totalImgs > 1 ? `
@@ -513,12 +813,12 @@
               </button>` : ''}
 
               <div class="absolute bottom-3 inset-x-0 flex justify-center gap-1.5">
-                ${p.images.map((_, i) => `<span class="h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/40'}"></span>`).join('')}
+                ${imgs.map((_, i) => `<span class="h-1.5 rounded-full transition-all ${i === safeIdx ? 'w-5 bg-white' : 'w-1.5 bg-white/40'}"></span>`).join('')}
               </div>
             </div>
 
             <div class="bg-slate-100 dark:bg-[#1f1238] text-center py-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-300 border-b border-slate-200 dark:border-purple-900/50">
-              Swipe for more images →
+              ${tText("swipeHint")}
             </div>
 
             <div class="p-4 space-y-3.5">
@@ -528,7 +828,7 @@
               </div>
 
               <div class="flex flex-wrap gap-1.5">
-                ${p.pills.map(pill => `
+                ${pills.map(pill => `
                   <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300">
                     ${pill}
                   </span>
@@ -537,7 +837,7 @@
 
               <div class="pt-1 flex items-end justify-between">
                 <div>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">PRICE</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">${tText("priceLabel")}</span>
                   <span class="text-3xl font-extrabold text-slate-900 dark:text-white">${formatPrice(p.priceINR)}</span>
                   <span class="text-xs font-bold text-slate-500 dark:text-slate-300 block mt-0.5">${formatUsdApprox(p.priceINR)}</span>
                   <span class="text-xs text-slate-400 line-through">${formatPrice(p.oldPriceINR)}</span>
@@ -545,25 +845,21 @@
 
                 <div class="text-right space-y-1.5">
                   <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-500 text-[11px] font-extrabold">
-                    ${p.saveText}
+                    ${p.saveText || "SAVE 50%"}
                   </span>
-                  <div class="px-2.5 py-1 rounded-xl border border-slate-200 dark:border-purple-800/60 bg-slate-50 dark:bg-[#120824] text-left">
-                    <p class="text-[10px] font-bold">🌐 International Payments</p>
-                    <p class="text-[9px] text-slate-400">226 Countries Supported</p>
-                  </div>
                 </div>
               </div>
 
               <p class="text-[11px] text-slate-400">
-                Current promotional pricing. Future versions may cost more.
+                ${tText("promoNote")}
               </p>
 
               <div class="space-y-2 pt-1">
                 <button type="button" onclick="openPackPayment('${p.id}')" class="w-full btn-cyan text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2 active:scale-98 transition">
-                  <i class="fa-solid fa-cart-shopping"></i> BUY NOW
+                  <i class="fa-solid fa-cart-shopping"></i> ${tText("buyNowBtn")}
                 </button>
-                <button type="button" onclick="alert('${p.title}: Instant delivery on WhatsApp & Account dashboard after UTR verification!')" class="w-full bg-transparent border border-slate-300 dark:border-purple-700/70 text-cyan-600 dark:text-cyan-400 font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-1.5">
-                  <i class="fa-solid fa-circle-info"></i> MORE DETAILS
+                <button type="button" onclick="alert('${p.title} — ${p.subtitle}')" class="w-full bg-transparent border border-slate-300 dark:border-purple-700/70 text-cyan-600 dark:text-cyan-400 font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-circle-info"></i> ${tText("moreDetailsBtn")}
                 </button>
               </div>
             </div>
@@ -586,8 +882,122 @@
       renderProducts();
     }
 
+    function renderAdminPackList() {
+      const listEl = document.getElementById("adminPackList");
+      if (!listEl) return;
+      listEl.innerHTML = products.map(p => `
+        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-bold text-white truncate">${p.title}</p>
+            <p class="text-[11px] text-cyan-300">₹${p.priceINR} <span class="line-through text-slate-400">₹${p.oldPriceINR}</span> • ${p.saveText || "SAVE 50%"}</p>
+          </div>
+          <button type="button" onclick="loadPackIntoEditor('${p.id}')" class="bg-purple-600 hover:bg-purple-500 text-white font-bold px-3 py-1.5 rounded-lg text-[11px] shrink-0">
+            Edit
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function loadPackIntoEditor(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("editorModeLabel").innerText = `Editing: ${p.title}`;
+      document.getElementById("editPackId").value = p.id;
+      document.getElementById("editPackTitle").value = p.title || "";
+      document.getElementById("editPackSubtitle").value = p.subtitle || "";
+      document.getElementById("editPackPrice").value = p.priceINR || 0;
+      document.getElementById("editPackOldPrice").value = p.oldPriceINR || 0;
+      document.getElementById("editPackSave").value = p.saveText || "SAVE 50%";
+      document.getElementById("editPackCategory").value = p.category || "android";
+      document.getElementById("editPackTier").value = p.tier || "Pro";
+      document.getElementById("editPackImages").value = (p.images || []).join(", ");
+      document.getElementById("deletePackBtn").classList.remove("hidden");
+    }
+
+    function resetAdminEditor() {
+      document.getElementById("editorModeLabel").innerText = "Create New Pack";
+      document.getElementById("editPackId").value = "";
+      document.getElementById("editPackTitle").value = "";
+      document.getElementById("editPackSubtitle").value = "";
+      document.getElementById("editPackPrice").value = "";
+      document.getElementById("editPackOldPrice").value = "";
+      document.getElementById("editPackSave").value = "SAVE 50%";
+      document.getElementById("editPackCategory").value = "android";
+      document.getElementById("editPackTier").value = "Pro";
+      document.getElementById("editPackImages").value = "";
+      document.getElementById("deletePackBtn").classList.add("hidden");
+    }
+
+    async function saveAdminProduct() {
+      const existingId = document.getElementById("editPackId").value.trim();
+      const title = document.getElementById("editPackTitle").value.trim();
+      const subtitle = document.getElementById("editPackSubtitle").value.trim() || "Custom drakXsensi pack";
+      const priceINR = parseInt(document.getElementById("editPackPrice").value, 10) || 199;
+      const oldPriceINR = parseInt(document.getElementById("editPackOldPrice").value, 10) || Math.round(priceINR * 2);
+      const saveText = document.getElementById("editPackSave").value.trim() || "SAVE 50%";
+      const category = document.getElementById("editPackCategory").value;
+      const tier = document.getElementById("editPackTier").value.trim() || "Pro";
+      const rawImgs = document.getElementById("editPackImages").value
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (!title) return alert("Pack Name daalna zaroori hai!");
+
+      const badgeMap = { android: "Android", ios: "iOS", booster: "FPS Boost" };
+      const existing = products.find(p => p.id === existingId);
+      const packObj = {
+        id: existingId || ("dx-pack-" + Date.now()),
+        category,
+        badge: badgeMap[category] || "Android",
+        tier,
+        title,
+        subtitle,
+        priceINR,
+        oldPriceINR,
+        saveText,
+        pills: existing?.pills || defaultProducts[0].pills,
+        images: rawImgs.length ? rawImgs : (existing?.images || [defaultProducts[0].images[0]])
+      };
+
+      if (existing) {
+        products = products.map(p => p.id === existingId ? packObj : p);
+      } else {
+        products.unshift(packObj);
+      }
+
+      localStorage.setItem("dx_products", JSON.stringify(products));
+
+      if (fbDb && fbModals) {
+        try {
+          await fbModals.setDoc(fbModals.doc(fbDb, "products", packObj.id), packObj);
+        } catch (e) {}
+      }
+
+      renderProducts();
+      renderAdminPackList();
+      document.getElementById("editPackId").value = packObj.id;
+      document.getElementById("deletePackBtn").classList.remove("hidden");
+      alert("Pack saved!");
+    }
+
+    async function deleteAdminProduct() {
+      const id = document.getElementById("editPackId").value.trim();
+      if (!id || products.length <= 1) return alert("Kam se kam 1 pack hona chahiye.");
+      products = products.filter(p => p.id !== id);
+      localStorage.setItem("dx_products", JSON.stringify(products));
+      if (fbDb && fbModals) {
+        try { await fbModals.deleteDoc(fbModals.doc(fbDb, "products", id)); } catch (e) {}
+      }
+      resetAdminEditor();
+      renderProducts();
+      renderAdminPackList();
+      alert("Pack deleted!");
+    }
+
     function openPackPayment(packId) {
       const pack = products.find(p => p.id === packId);
+      if (!pack) return;
       selectedPaymentItem = { title: pack.title, amountINR: pack.priceINR, type: "pack" };
       document.getElementById("payModalTitle").innerText = pack.title;
       document.getElementById("payAmountText").innerText = `₹${pack.priceINR} (${formatPrice(pack.priceINR)})`;
@@ -596,7 +1006,7 @@
 
     function openWalletPayment() {
       const amt = parseInt(document.getElementById("walletAddInput").value, 10);
-      if (!amt || amt < 10) return alert("Kam se kam ₹10 enter karein!");
+      if (!amt || amt < 10) return alert("Minimum ₹10");
       selectedPaymentItem = { title: `Wallet Topup (₹${amt})`, amountINR: amt, type: "wallet" };
       document.getElementById("payModalTitle").innerText = selectedPaymentItem.title;
       document.getElementById("payAmountText").innerText = `₹${amt}`;
@@ -619,7 +1029,7 @@
 
     function copyUpiId() {
       if (navigator.clipboard) navigator.clipboard.writeText(UPI_ID);
-      alert("UPI ID copied: " + UPI_ID);
+      alert("UPI ID: " + UPI_ID);
     }
 
     function renderOrdersUI(orders) {
@@ -634,7 +1044,7 @@
             ${o.status}
           </span>
         </div>
-      `).join('') : "Abhi koi order nahi hai.";
+      `).join('') : tText("noOrdersText");
 
       document.getElementById("adminOrdersList").innerHTML = orders.length ? orders.map(o => `
         <div class="p-3 rounded-xl bg-slate-800 border border-purple-700/40 space-y-1.5">
@@ -667,7 +1077,7 @@
     async function submitUtrPayment() {
       const utr = document.getElementById("utrInput").value.trim();
       const phone = document.getElementById("buyerWhatsappInput").value.trim();
-      if (utr.length < 8) return alert("Sahi 12-digit UTR number dalein!");
+      if (utr.length < 8) return alert("12-digit UTR");
 
       const orderData = {
         id: "ord_" + Date.now(),
@@ -694,7 +1104,7 @@
         } catch (e) {}
       }
 
-      alert("✅ UTR Submit ho gaya! Verification ke baad aapka pack/wallet unlock ho jayega.");
+      alert("UTR submitted");
       document.getElementById("utrInput").value = "";
       closeModal("paymentModal");
       loadOrders();
@@ -711,6 +1121,7 @@
       document.getElementById("userAvatar").innerText = (user.name || "P")[0].toUpperCase();
       document.getElementById("walletBalanceDisplay").innerText = `₹${user.wallet || 0}`;
       loadOrders();
+      renderAdminPackList();
     }
 
     async function registerUser() {
@@ -720,7 +1131,7 @@
       const pass = document.getElementById("authPass").value.trim();
 
       if (!email || !pass) {
-        setAuthStatus("Email aur Password dono daalein!", true);
+        setAuthStatus("Email & Password required", true);
         return;
       }
 
@@ -737,7 +1148,7 @@
           if (err.code === "auth/email-already-in-use") {
             return loginUser();
           }
-          setAuthStatus("Firebase auth error: " + err.message + " — Local session open ho raha hai.", true);
+          setAuthStatus(err.message, true);
         }
       }
 
@@ -751,7 +1162,7 @@
       const pass = document.getElementById("authPass").value.trim();
 
       if (!email || !pass) {
-        setAuthStatus("Email aur Password dono daalein!", true);
+        setAuthStatus("Email & Password required", true);
         return;
       }
 
@@ -766,7 +1177,7 @@
           showProfile({ uid: cred.user.uid, ...data });
           return;
         } catch (err) {
-          setAuthStatus("Login message: " + err.message + " — Agar domain add nahi hai to Authorized Domains check karein.", true);
+          setAuthStatus(err.message, true);
         }
       }
 
@@ -812,7 +1223,7 @@
         } catch (e) {}
       }
 
-      alert("Order Approved!");
+      alert("Approved");
       loadOrders();
     }
 
@@ -822,21 +1233,8 @@
 
     function changeCurrency(curr) {
       currentCurrency = curr;
+      localStorage.setItem("dx_curr", curr);
       renderProducts();
-    }
-
-    const translations = {
-      en: { freeSensi: "FREE SENSI", heroBadge: "AI POWERED FREE FIRE SENSITIVITY", getSensiBtn: "Get drakXsensi Sensi", findPackBtn: "Find Your Perfect AI Pack" },
-      hi: { freeSensi: "फ्री सेंसी", heroBadge: "AI पावर्ड फ्री फायर सेंसिटिविटी", getSensiBtn: "drakXsensi सेंसी लें", findPackBtn: "अपना बेस्ट AI पैक चुनें" },
-      ne: { freeSensi: "फ्री सेन्सी", heroBadge: "AI पावर्ड फ्री फायर सेन्सिटिभिटी", getSensiBtn: "drakXsensi सेन्सी लिनुहोस्", findPackBtn: "आफ्नो बेस्ट AI प्याक छान्नुहोस्" }
-    };
-
-    function changeLanguage(lang) {
-      const t = translations[lang] || translations.en;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (t[key]) el.innerText = t[key];
-      });
     }
 
     function switchTab(tab) {
@@ -857,7 +1255,11 @@
     function toggleAdminPanel() {
       const box = document.getElementById("adminPanelBox");
       box.classList.toggle("hidden");
-      if (!box.classList.contains("hidden")) loadOrders();
+      if (!box.classList.contains("hidden")) {
+        loadOrders();
+        renderAdminPackList();
+        if (products[0]) loadPackIntoEditor(products[0].id);
+      }
     }
     function openCartModal() { scrollToPacks(); }
 
@@ -872,7 +1274,9 @@
       document.getElementById("genResultBox").classList.remove("hidden");
     }
 
-    renderProducts();
+    const currSel = document.getElementById("currencySelect");
+    if (currSel) currSel.value = currentCurrency;
+    applyLanguage(currentLang);
     if (currentUser && currentUser.email) {
       showProfile(currentUser);
     }
@@ -900,6 +1304,16 @@
       fbAuth = authPkg.getAuth(app);
       fbDb = fsPkg.getFirestore(app);
       fbModals = { ...authPkg, ...fsPkg };
+
+      try {
+        const pSnap = await fsPkg.getDocs(fsPkg.collection(fbDb, "products"));
+        if (!pSnap.empty) {
+          products = pSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          localStorage.setItem("dx_products", JSON.stringify(products));
+          renderProducts();
+          renderAdminPackList();
+        }
+      } catch (e) {}
 
       authPkg.onAuthStateChanged(fbAuth, async (user) => {
         if (user) {
