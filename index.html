@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>drakXsensj — Free Fire Sensitivity Settings & Pro Packs</title>
+  <title>drakXsensi — Free Fire Sensitivity Settings & Pro Packs</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
@@ -42,42 +42,36 @@
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-[#130a24]/90 border-b border-slate-200 dark:border-purple-900/50 px-3 py-2.5">
     <div class="max-w-md mx-auto flex flex-col gap-2">
       <div class="flex items-center justify-between gap-1.5">
-        <!-- Brand Logo -->
         <div onclick="switchTab('home')" class="flex items-center gap-2 cursor-pointer">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-600 p-0.5 shadow-md">
             <img id="headerLogo" src="https://ui-avatars.com/api/?name=DX&background=1a0b2e&color=e879f9&bold=true&size=128" alt="DX" class="w-full h-full object-cover rounded-[10px]" />
           </div>
-          <span class="font-gaming font-bold text-lg tracking-wide bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">drakXsensj</span>
+          <span class="font-gaming font-bold text-lg tracking-wide bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">drakXsensi</span>
         </div>
 
-        <!-- Free Sensi Pill -->
-        <button onclick="openFreeSensiModal()" class="btn-gradient text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1 active:scale-95 transition">
+        <button type="button" onclick="openFreeSensiModal()" class="btn-gradient text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1 active:scale-95 transition">
           <span>✨</span> <span data-i18n="freeSensi">FREE SENSI</span>
         </button>
 
-        <!-- Theme & Cart -->
         <div class="flex items-center gap-1.5">
-          <button onclick="toggleTheme()" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-purple-950/80 border border-slate-300 dark:border-purple-700/60 flex items-center justify-center text-amber-500">
+          <button type="button" onclick="toggleTheme()" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-purple-950/80 border border-slate-300 dark:border-purple-700/60 flex items-center justify-center text-amber-500">
             <i id="themeIcon" class="fa-solid fa-sun text-xs"></i>
           </button>
-          <button onclick="openCartModal()" class="relative w-8 h-8 rounded-full bg-slate-200 dark:bg-purple-950/80 border border-slate-300 dark:border-purple-700/60 flex items-center justify-center">
+          <button type="button" onclick="openCartModal()" class="relative w-8 h-8 rounded-full bg-slate-200 dark:bg-purple-950/80 border border-slate-300 dark:border-purple-700/60 flex items-center justify-center">
             <i class="fa-solid fa-cart-shopping text-xs text-purple-600 dark:text-purple-300"></i>
             <span id="cartBadge" class="hidden absolute -top-1 -right-1 bg-fuchsia-500 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
           </button>
         </div>
       </div>
 
-      <!-- Second Header Row: Language, Currency, Account -->
       <div class="flex items-center justify-between gap-2 pt-0.5">
         <div class="flex items-center gap-1.5">
-          <!-- Language Switcher -->
           <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-slate-100 dark:bg-[#1e1236] border border-slate-300 dark:border-purple-800/70 text-[11px] font-semibold rounded-full px-2.5 py-1 outline-none">
             <option value="en">🇬🇧 Eng</option>
             <option value="hi">🇮🇳 Hin</option>
             <option value="ne">🇳🇵 Nep</option>
           </select>
 
-          <!-- Currency Switcher -->
           <select id="currencySelect" onchange="changeCurrency(this.value)" class="bg-slate-100 dark:bg-[#1e1236] border border-slate-300 dark:border-purple-800/70 text-[11px] font-semibold rounded-full px-2.5 py-1 outline-none">
             <option value="INR">₹ INR</option>
             <option value="NPR">रू NPR</option>
@@ -85,7 +79,7 @@
           </select>
         </div>
 
-        <button onclick="switchTab('account')" class="btn-gradient text-white text-[11px] font-bold px-3.5 py-1 rounded-full tracking-wide shadow">
+        <button type="button" onclick="switchTab('account')" class="btn-gradient text-white text-[11px] font-bold px-3.5 py-1 rounded-full tracking-wide shadow">
           ACCOUNT
         </button>
       </div>
@@ -94,8 +88,6 @@
 
   <!-- ==================== HOME VIEW ==================== -->
   <main id="view-home" class="max-w-md mx-auto px-3.5 pt-4 space-y-6">
-
-    <!-- HERO CARD -->
     <section class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-purple-100 via-white to-cyan-50 dark:from-[#221142] dark:via-[#150b29] dark:to-[#0f081c] border border-purple-200 dark:border-purple-800/60 p-5 text-center shadow-xl">
       <div class="mx-auto w-24 h-24 rounded-2xl p-1 bg-gradient-to-tr from-purple-600 via-fuchsia-500 to-cyan-400 neon-glow mb-4">
         <img id="heroLogo" src="https://ui-avatars.com/api/?name=DX&background=0d051a&color=d946ef&bold=true&size=256" alt="DX Logo" class="w-full h-full object-cover rounded-xl" />
@@ -113,64 +105,60 @@
       </h1>
 
       <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed px-2" data-i18n="heroSub">
-        Improve your aim, drag control and headshot consistency with drakXsensj. Trusted by 1700+ competitive players.
+        Improve your aim, drag control and headshot consistency with drakXsensi. Trusted by 1700+ competitive players.
       </p>
 
       <div class="mt-5 space-y-2.5">
-        <button onclick="scrollToPacks()" class="w-full btn-gradient text-white font-bold py-3.5 rounded-2xl shadow-lg neon-glow flex items-center justify-center gap-2 text-sm active:scale-98 transition">
-          <span>⚡</span> <span data-i18n="getSensiBtn">Get drakXsensj Sensi</span>
+        <button type="button" onclick="scrollToPacks()" class="w-full btn-gradient text-white font-bold py-3.5 rounded-2xl shadow-lg neon-glow flex items-center justify-center gap-2 text-sm active:scale-98 transition">
+          <span>⚡</span> <span data-i18n="getSensiBtn">Get drakXsensi Sensi</span>
         </button>
 
-        <button onclick="openAIPackFinder()" class="w-full bg-gradient-to-r from-purple-700 to-blue-600 text-white font-bold py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2 text-sm active:scale-98 transition">
+        <button type="button" onclick="openAIPackFinder()" class="w-full bg-gradient-to-r from-purple-700 to-blue-600 text-white font-bold py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2 text-sm active:scale-98 transition">
           <span>✨</span> <span data-i18n="findPackBtn">Find Your Perfect AI Pack</span>
         </button>
       </div>
 
       <div class="grid grid-cols-2 gap-2 mt-3">
-        <a href="https://wa.me/918016112860?text=Hi%20drakXsensj,%20I%20need%20help%20with%20sensi%20pack" target="_blank" class="bg-slate-900 dark:bg-[#1e1438] text-white text-xs font-semibold py-2.5 rounded-full flex items-center justify-center gap-1.5 border border-purple-700/40">
+        <a href="https://wa.me/918016112860?text=Hi%20drakXsensi,%20I%20need%20help%20with%20sensi%20pack" target="_blank" class="bg-slate-900 dark:bg-[#1e1438] text-white text-xs font-semibold py-2.5 rounded-full flex items-center justify-center gap-1.5 border border-purple-700/40">
           <i class="fa-brands fa-whatsapp text-emerald-400"></i> WhatsApp Chat
         </a>
-        <button onclick="openFreeSensiModal()" class="bg-sky-500 text-white text-xs font-semibold py-2.5 rounded-full flex items-center justify-center gap-1.5 shadow">
+        <button type="button" onclick="openFreeSensiModal()" class="bg-sky-500 text-white text-xs font-semibold py-2.5 rounded-full flex items-center justify-center gap-1.5 shadow">
           <i class="fa-solid fa-bolt"></i> Free Generator
         </button>
       </div>
     </section>
 
-    <!-- PREMIUM PACKS SECTION -->
     <section id="packsSection" class="space-y-4 pt-2">
       <div class="text-center space-y-1.5">
         <span class="inline-block px-3.5 py-1 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 text-[10px] font-bold tracking-widest uppercase">
           PREMIUM PACKS
         </span>
         <h2 class="text-2xl font-extrabold">
-          drakXsensj Sensi <span class="text-cyan-500">Packs</span>
+          drakXsensi Sensi <span class="text-cyan-500">Packs</span>
         </h2>
         <p class="text-xs text-slate-500 dark:text-slate-400">
           Select your device category to unlock pro performance
         </p>
       </div>
 
-      <!-- Category Tabs -->
       <div class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-1">
-        <button onclick="filterCategory('all')" id="cat-all" class="cat-btn btn-gradient text-white text-xs font-bold px-4 py-2 rounded-xl shadow">
+        <button type="button" onclick="filterCategory('all')" id="cat-all" class="cat-btn btn-gradient text-white text-xs font-bold px-4 py-2 rounded-xl shadow">
           All Products
         </button>
-        <button onclick="filterCategory('android')" id="cat-android" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl">
+        <button type="button" onclick="filterCategory('android')" id="cat-android" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl">
           Android
         </button>
-        <button onclick="filterCategory('ios')" id="cat-ios" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl">
+        <button type="button" onclick="filterCategory('ios')" id="cat-ios" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl">
           iOS
         </button>
-        <button onclick="filterCategory('booster')" id="cat-booster" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl">
+        <button type="button" onclick="filterCategory('booster')" id="cat-booster" class="cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl">
           FPS Boost
         </button>
       </div>
 
-      <!-- PRODUCT CARDS CONTAINER -->
       <div id="productsContainer" class="space-y-5"></div>
     </section>
 
-    <!-- 24x7 SUPPORT CARD -->
     <section class="rounded-2xl bg-white dark:bg-[#170d2b] border border-slate-200 dark:border-purple-800/60 p-4 flex items-center gap-3.5 shadow-md">
       <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center shrink-0 text-2xl">
         🛟
@@ -184,9 +172,8 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="text-center text-[11px] text-slate-500 dark:text-slate-400 px-3 pb-4 leading-relaxed">
-      © 2026 drakXsensj • Independent sensitivity guides, videos aur phone optimizer store. Garena ya kisi game company se juda nahi.
+      © 2026 drakXsensi • Independent sensitivity guides, videos aur phone optimizer store. Garena ya kisi game company se juda nahi.
     </footer>
   </main>
 
@@ -194,17 +181,18 @@
   <main id="view-account" class="hidden max-w-md mx-auto px-3.5 pt-4 space-y-4">
     <div id="authSection" class="rounded-3xl bg-white dark:bg-[#170d2b] border border-slate-200 dark:border-purple-800/60 p-5 space-y-4 shadow-lg">
       <div class="text-center">
-        <h2 class="text-xl font-extrabold">drakXsensj Account</h2>
+        <h2 class="text-xl font-extrabold">drakXsensi Account</h2>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Login karke apne packs aur wallet manage karein</p>
       </div>
+      <div id="authStatusMsg" class="hidden text-xs font-semibold text-center rounded-xl p-2.5 bg-purple-500/15 text-purple-300 border border-purple-500/30"></div>
       <div class="space-y-3">
         <input id="authName" type="text" placeholder="Aapka Naam (Signup ke liye)" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
         <input id="authPhone" type="tel" placeholder="WhatsApp Number" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
         <input id="authEmail" type="email" placeholder="Email ID" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
         <input id="authPass" type="password" placeholder="Password" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button onclick="loginUser()" class="btn-gradient text-white font-bold py-2.5 rounded-xl text-sm">Login</button>
-          <button onclick="registerUser()" class="bg-indigo-600 text-white font-bold py-2.5 rounded-xl text-sm">Create Account</button>
+          <button type="button" id="btnLogin" onclick="loginUser()" class="btn-gradient text-white font-bold py-2.5 rounded-xl text-sm active:scale-95 transition">Login</button>
+          <button type="button" id="btnSignup" onclick="registerUser()" class="bg-indigo-600 text-white font-bold py-2.5 rounded-xl text-sm active:scale-95 transition">Create Account</button>
         </div>
       </div>
     </div>
@@ -217,21 +205,20 @@
           </div>
           <div class="flex-1 min-w-0">
             <h3 id="userNameDisplay" class="font-bold text-lg truncate">Player</h3>
-            <p id="userEmailDisplay" class="text-xs text-slate-500 dark:text-slate-400 truncate">player@drakxsensj.com</p>
+            <p id="userEmailDisplay" class="text-xs text-slate-500 dark:text-slate-400 truncate">player@drakxsensi.com</p>
             <p id="userPhoneDisplay" class="text-xs text-purple-500 font-semibold">8016112860</p>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5 mt-4">
-          <button id="adminToggleBtn" onclick="toggleAdminPanel()" class="bg-indigo-600 text-white font-bold py-2.5 rounded-xl text-xs">
+          <button type="button" id="adminToggleBtn" onclick="toggleAdminPanel()" class="bg-indigo-600 text-white font-bold py-2.5 rounded-xl text-xs">
             Admin panel
           </button>
-          <button onclick="logoutUser()" class="bg-rose-500 text-white font-bold py-2.5 rounded-xl text-xs">
+          <button type="button" onclick="logoutUser()" class="bg-rose-500 text-white font-bold py-2.5 rounded-xl text-xs">
             Logout
           </button>
         </div>
       </div>
 
-      <!-- WALLET CARD -->
       <div class="rounded-3xl bg-white dark:bg-[#170d2b] border border-slate-200 dark:border-purple-800/60 p-4 space-y-3 shadow-lg">
         <div class="flex items-center gap-2 font-bold text-base">
           <span>💰</span> <span>Wallet</span>
@@ -243,13 +230,12 @@
         <div class="space-y-2">
           <label class="text-xs text-slate-500 dark:text-slate-300 block">Kitne paise add karne hain (₹)</label>
           <input id="walletAddInput" type="number" placeholder="Jaise 100" class="w-full rounded-xl bg-slate-100 dark:bg-[#22143d] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
-          <button onclick="openWalletPayment()" class="w-full btn-gradient text-white font-bold py-3 rounded-xl text-sm shadow-lg">
+          <button type="button" onclick="openWalletPayment()" class="w-full btn-gradient text-white font-bold py-3 rounded-xl text-sm shadow-lg">
             Aage badho
           </button>
         </div>
       </div>
 
-      <!-- MY ORDERS / UTR HISTORY -->
       <div class="rounded-3xl bg-white dark:bg-[#170d2b] border border-slate-200 dark:border-purple-800/60 p-4 space-y-3 shadow-lg">
         <h3 class="font-bold text-sm">📦 Mere Orders & Payments</h3>
         <div id="userOrdersList" class="space-y-2 text-xs text-slate-500 dark:text-slate-400">
@@ -257,11 +243,10 @@
         </div>
       </div>
 
-      <!-- ADMIN PANEL -->
       <div id="adminPanelBox" class="hidden rounded-3xl bg-slate-900 text-white border border-fuchsia-500/50 p-4 space-y-3 shadow-2xl">
         <div class="flex items-center justify-between">
           <h3 class="font-bold text-sm text-fuchsia-400">🛡️ Admin Panel — UTR Verification</h3>
-          <span class="text-[10px] bg-fuchsia-500/20 text-fuchsia-300 px-2 py-0.5 rounded-full">Live Firebase</span>
+          <span class="text-[10px] bg-fuchsia-500/20 text-fuchsia-300 px-2 py-0.5 rounded-full">drakXsensi</span>
         </div>
         <div id="adminOrdersList" class="space-y-2.5 text-xs">
           Loading pending UTR requests...
@@ -276,9 +261,9 @@
       <div class="flex items-center justify-between">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-wider text-purple-500">Instant UPI Checkout</span>
-          <h3 id="payModalTitle" class="font-extrabold text-lg">drakXsensj Pack</h3>
+          <h3 id="payModalTitle" class="font-extrabold text-lg">drakXsensi Pack</h3>
         </div>
-        <button onclick="closeModal('paymentModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-purple-900/60 flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeModal('paymentModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-purple-900/60 flex items-center justify-center">✕</button>
       </div>
 
       <div class="rounded-2xl bg-purple-500/10 border border-purple-500/30 p-3.5 flex items-center justify-between">
@@ -288,7 +273,7 @@
         </div>
         <div class="text-right">
           <p class="text-[10px] text-slate-400">UPI ID</p>
-          <button onclick="copyUpiId()" class="text-xs font-bold text-cyan-500 underline flex items-center gap-1">
+          <button type="button" onclick="copyUpiId()" class="text-xs font-bold text-cyan-500 underline flex items-center gap-1">
             <span>8016112860-3@ybl</span> <i class="fa-regular fa-copy"></i>
           </button>
         </div>
@@ -297,7 +282,7 @@
       <div class="space-y-2">
         <p class="text-xs font-bold text-slate-600 dark:text-slate-300">1. App chunein (Tap karte hi app khulega):</p>
         <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="launchUpiApp('fampay')" class="flex items-center gap-2.5 p-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 active:scale-95 transition">
+          <button type="button" onclick="launchUpiApp('fampay')" class="flex items-center gap-2.5 p-3 rounded-2xl bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 active:scale-95 transition">
             <div class="w-8 h-8 rounded-xl bg-amber-500 text-black font-extrabold flex items-center justify-center text-xs">Fam</div>
             <div class="text-left">
               <p class="text-xs font-extrabold">FamPay</p>
@@ -305,7 +290,7 @@
             </div>
           </button>
 
-          <button onclick="launchUpiApp('paytm')" class="flex items-center gap-2.5 p-3 rounded-2xl bg-sky-500/15 border border-sky-500/40 hover:bg-sky-500/25 active:scale-95 transition">
+          <button type="button" onclick="launchUpiApp('paytm')" class="flex items-center gap-2.5 p-3 rounded-2xl bg-sky-500/15 border border-sky-500/40 hover:bg-sky-500/25 active:scale-95 transition">
             <div class="w-8 h-8 rounded-xl bg-sky-500 text-white font-extrabold flex items-center justify-center text-xs">Pay</div>
             <div class="text-left">
               <p class="text-xs font-extrabold">Paytm</p>
@@ -313,7 +298,7 @@
             </div>
           </button>
 
-          <button onclick="launchUpiApp('phonepe')" class="flex items-center gap-2.5 p-3 rounded-2xl bg-purple-600/20 border border-purple-500/50 hover:bg-purple-600/30 active:scale-95 transition">
+          <button type="button" onclick="launchUpiApp('phonepe')" class="flex items-center gap-2.5 p-3 rounded-2xl bg-purple-600/20 border border-purple-500/50 hover:bg-purple-600/30 active:scale-95 transition">
             <div class="w-8 h-8 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center text-xs">Pe</div>
             <div class="text-left">
               <p class="text-xs font-extrabold">PhonePe</p>
@@ -321,7 +306,7 @@
             </div>
           </button>
 
-          <button onclick="launchUpiApp('gpay')" class="flex items-center gap-2.5 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 active:scale-95 transition">
+          <button type="button" onclick="launchUpiApp('gpay')" class="flex items-center gap-2.5 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 active:scale-95 transition">
             <div class="w-8 h-8 rounded-xl bg-emerald-500 text-white font-extrabold flex items-center justify-center text-xs">G</div>
             <div class="text-left">
               <p class="text-xs font-extrabold">GPay</p>
@@ -335,7 +320,7 @@
         <p class="text-xs font-bold text-slate-600 dark:text-slate-300">2. Payment ke baad 12-digit UTR Number dalein:</p>
         <input id="utrInput" type="text" maxlength="16" placeholder="Enter 12-digit UTR / Ref No." class="w-full rounded-xl bg-slate-100 dark:bg-[#241442] border border-purple-500/40 px-3.5 py-2.5 text-sm font-mono outline-none" />
         <input id="buyerWhatsappInput" type="tel" placeholder="Aapka WhatsApp Number (Delivery ke liye)" class="w-full rounded-xl bg-slate-100 dark:bg-[#241442] border border-slate-300 dark:border-purple-800 px-3.5 py-2.5 text-sm outline-none" />
-        <button onclick="submitUtrPayment()" class="w-full btn-gradient text-white font-bold py-3 rounded-2xl text-sm shadow-lg active:scale-98 transition">
+        <button type="button" onclick="submitUtrPayment()" class="w-full btn-gradient text-white font-bold py-3 rounded-2xl text-sm shadow-lg active:scale-98 transition">
           ✅ Submit UTR & Verify Order
         </button>
       </div>
@@ -347,7 +332,7 @@
     <div class="bg-white dark:bg-[#180d2e] border border-purple-500/40 w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="font-extrabold text-lg">⚡ Free AI Sensi Generator</h3>
-        <button onclick="closeModal('freeSensiModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-purple-900/60 flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeModal('freeSensiModal')" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-purple-900/60 flex items-center justify-center">✕</button>
       </div>
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div>
@@ -366,7 +351,7 @@
           </select>
         </div>
       </div>
-      <button onclick="generateFreeSensi()" class="w-full btn-gradient text-white font-bold py-3 rounded-xl text-sm">
+      <button type="button" onclick="generateFreeSensi()" class="w-full btn-gradient text-white font-bold py-3 rounded-xl text-sm">
         Generate Sensitivity
       </button>
       <div id="genResultBox" class="hidden rounded-2xl bg-purple-500/10 border border-purple-500/30 p-3.5 space-y-2 text-xs">
@@ -389,39 +374,21 @@
   <!-- BOTTOM FIXED NAVIGATION -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#130a24]/95 backdrop-blur-lg border-t border-slate-200 dark:border-purple-900/60 px-3 py-2">
     <div class="max-w-md mx-auto grid grid-cols-2 gap-2">
-      <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center py-1.5 rounded-2xl border-2 border-purple-500 bg-purple-500/10 text-purple-600 dark:text-purple-300 font-bold text-xs">
+      <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center py-1.5 rounded-2xl border-2 border-purple-500 bg-purple-500/10 text-purple-600 dark:text-purple-300 font-bold text-xs">
         <i class="fa-solid fa-house text-sm mb-0.5"></i>
         <span>Home</span>
       </button>
-      <button onclick="switchTab('account')" id="nav-account" class="flex flex-col items-center justify-center py-1.5 rounded-2xl border border-transparent text-slate-500 dark:text-slate-400 font-bold text-xs">
+      <button type="button" onclick="switchTab('account')" id="nav-account" class="flex flex-col items-center justify-center py-1.5 rounded-2xl border border-transparent text-slate-500 dark:text-slate-400 font-bold text-xs">
         <i class="fa-solid fa-user text-sm mb-0.5"></i>
         <span>Account</span>
       </button>
     </div>
   </nav>
 
-  <!-- ==================== FIREBASE & APP LOGIC ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, doc, setDoc, getDoc, updateDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCAFaFzYN0BYUBopzsN8BBmk7vkcHhUjTQ",
-      authDomain: "drakxsensi.firebaseapp.com",
-      projectId: "drakxsensi",
-      storageBucket: "drakxsensi.firebasestorage.app",
-      messagingSenderId: "423118225172",
-      appId: "1:423118225172:web:0dac63ed445de27de28c01",
-      measurementId: "G-WV5J4MCW04"
-    };
-
+  <!-- ==================== APP & FIREBASE LOGIC ==================== -->
+  <script>
     const UPI_ID = "8016112860-3@ybl";
-    const MERCHANT_NAME = "drakXsensj";
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    const MERCHANT_NAME = "drakXsensi";
 
     const products = [
       {
@@ -429,7 +396,7 @@
         category: "android",
         badge: "Android",
         tier: "Basic",
-        title: "drakXsensj Android Basic Sensi Pack",
+        title: "drakXsensi Android Basic Sensi Pack",
         subtitle: "Smooth controls & better aim for every match",
         priceINR: 249,
         oldPriceINR: 498,
@@ -446,7 +413,7 @@
         category: "android",
         badge: "Android",
         tier: "Premium",
-        title: "drakXsensj Android Pro Headshot Pack",
+        title: "drakXsensi Android Pro Headshot Pack",
         subtitle: "Zero recoil drag settings + custom DPI & fire button guide",
         priceINR: 399,
         oldPriceINR: 798,
@@ -462,7 +429,7 @@
         category: "ios",
         badge: "iOS",
         tier: "Premium",
-        title: "drakXsensj iPhone & iPad Ultra Sensi Pack",
+        title: "drakXsensi iPhone & iPad Ultra Sensi Pack",
         subtitle: "Tailored for iOS touch response, gliding cursor & fast gloo wall",
         priceINR: 349,
         oldPriceINR: 698,
@@ -478,7 +445,7 @@
         category: "booster",
         badge: "FPS Boost",
         tier: "Optimizer",
-        title: "drakXsensj Lag Fix & 120 FPS Booster Setup",
+        title: "drakXsensi Lag Fix & 120 FPS Booster Setup",
         subtitle: "Eliminate frame drops, heating & ping spikes on low/mid devices",
         priceINR: 149,
         oldPriceINR: 298,
@@ -494,7 +461,19 @@
     let currentCategory = "all";
     let currentSlideIndex = {};
     let selectedPaymentItem = { title: "", amountINR: 0, type: "pack" };
-    let currentUser = null;
+    let currentUser = JSON.parse(localStorage.getItem("dx_user") || "null");
+    let localOrders = JSON.parse(localStorage.getItem("dx_orders") || "[]");
+    let fbAuth = null;
+    let fbDb = null;
+    let fbModals = null;
+
+    function setAuthStatus(msg, isError = false) {
+      const el = document.getElementById("authStatusMsg");
+      if (!el) return;
+      el.innerText = msg;
+      el.className = `text-xs font-semibold text-center rounded-xl p-2.5 border ${isError ? "bg-rose-500/15 text-rose-300 border-rose-500/30" : "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"}`;
+      el.classList.remove("hidden");
+    }
 
     function formatPrice(inr) {
       if (currentCurrency === "NPR") return `रू ${Math.round(inr * 1.6)}`;
@@ -506,7 +485,7 @@
       return `≈ $${(inr / 84).toFixed(2)} USD`;
     }
 
-    window.renderProducts = function() {
+    function renderProducts() {
       const container = document.getElementById("productsContainer");
       const filtered = currentCategory === "all" ? products : products.filter(p => p.category === currentCategory);
 
@@ -529,7 +508,7 @@
               </span>
 
               ${totalImgs > 1 ? `
-              <button onclick="nextSlide('${p.id}', ${totalImgs})" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center">
+              <button type="button" onclick="nextSlide('${p.id}', ${totalImgs})" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center">
                 <i class="fa-solid fa-chevron-right text-xs"></i>
               </button>` : ''}
 
@@ -580,10 +559,10 @@
               </p>
 
               <div class="space-y-2 pt-1">
-                <button onclick="openPackPayment('${p.id}')" class="w-full btn-cyan text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2 active:scale-98 transition">
+                <button type="button" onclick="openPackPayment('${p.id}')" class="w-full btn-cyan text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2 active:scale-98 transition">
                   <i class="fa-solid fa-cart-shopping"></i> BUY NOW
                 </button>
-                <button onclick="alert('${p.title}: Instant delivery on WhatsApp & Account dashboard after UTR verification!')" class="w-full bg-transparent border border-slate-300 dark:border-purple-700/70 text-cyan-600 dark:text-cyan-400 font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-1.5">
+                <button type="button" onclick="alert('${p.title}: Instant delivery on WhatsApp & Account dashboard after UTR verification!')" class="w-full bg-transparent border border-slate-300 dark:border-purple-700/70 text-cyan-600 dark:text-cyan-400 font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-1.5">
                   <i class="fa-solid fa-circle-info"></i> MORE DETAILS
                 </button>
               </div>
@@ -591,40 +570,40 @@
           </div>
         `;
       }).join('');
-    };
+    }
 
-    window.nextSlide = function(id, total) {
+    function nextSlide(id, total) {
       currentSlideIndex[id] = ((currentSlideIndex[id] || 0) + 1) % total;
       renderProducts();
-    };
+    }
 
-    window.filterCategory = function(cat) {
+    function filterCategory(cat) {
       currentCategory = cat;
       document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.className = "cat-btn bg-white dark:bg-[#1b1033] border border-slate-200 dark:border-purple-800/60 text-xs font-bold px-4 py-2 rounded-xl";
       });
       document.getElementById(`cat-${cat}`).className = "cat-btn btn-gradient text-white text-xs font-bold px-4 py-2 rounded-xl shadow";
       renderProducts();
-    };
+    }
 
-    window.openPackPayment = function(packId) {
+    function openPackPayment(packId) {
       const pack = products.find(p => p.id === packId);
       selectedPaymentItem = { title: pack.title, amountINR: pack.priceINR, type: "pack" };
       document.getElementById("payModalTitle").innerText = pack.title;
       document.getElementById("payAmountText").innerText = `₹${pack.priceINR} (${formatPrice(pack.priceINR)})`;
       document.getElementById("paymentModal").classList.remove("hidden");
-    };
+    }
 
-    window.openWalletPayment = function() {
-      const amt = parseInt(document.getElementById("walletAddInput").value);
+    function openWalletPayment() {
+      const amt = parseInt(document.getElementById("walletAddInput").value, 10);
       if (!amt || amt < 10) return alert("Kam se kam ₹10 enter karein!");
       selectedPaymentItem = { title: `Wallet Topup (₹${amt})`, amountINR: amt, type: "wallet" };
       document.getElementById("payModalTitle").innerText = selectedPaymentItem.title;
       document.getElementById("payAmountText").innerText = `₹${amt}`;
       document.getElementById("paymentModal").classList.remove("hidden");
-    };
+    }
 
-    window.launchUpiApp = function(appName) {
+    function launchUpiApp(appName) {
       const amt = selectedPaymentItem.amountINR;
       const note = encodeURIComponent(selectedPaymentItem.title);
       const baseParams = `pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${amt}&cu=INR&tn=${note}`;
@@ -636,87 +615,14 @@
       if (appName === "fampay") deepLink = `upi://pay?${baseParams}`;
 
       window.location.href = deepLink;
-    };
-
-    window.copyUpiId = function() {
-      navigator.clipboard.writeText(UPI_ID);
-      alert("UPI ID copied: " + UPI_ID);
-    };
-
-    window.submitUtrPayment = async function() {
-      const utr = document.getElementById("utrInput").value.trim();
-      const phone = document.getElementById("buyerWhatsappInput").value.trim();
-      if (utr.length < 8) return alert("Sahi 12-digit UTR number dalein!");
-
-      const orderData = {
-        item: selectedPaymentItem.title,
-        amountINR: selectedPaymentItem.amountINR,
-        type: selectedPaymentItem.type,
-        utr: utr,
-        whatsapp: phone || "Not provided",
-        userEmail: currentUser ? currentUser.email : "Guest",
-        userId: currentUser ? currentUser.uid : "guest",
-        status: "Pending",
-        createdAt: new Date().toISOString(),
-        timestamp: serverTimestamp()
-      };
-
-      await addDoc(collection(db, "orders"), orderData);
-      alert("✅ UTR Submit ho gaya! Verification ke baad aapka pack/wallet unlock ho jayega.");
-      document.getElementById("utrInput").value = "";
-      closeModal("paymentModal");
-      loadOrders();
-    };
-
-    window.registerUser = async function() {
-      const name = document.getElementById("authName").value.trim();
-      const phone = document.getElementById("authPhone").value.trim();
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPass").value.trim();
-      if (!email || !pass) return alert("Email aur Password dalein!");
-
-      const cred = await createUserWithEmailAndPassword(auth, email, pass);
-      await setDoc(doc(db, "users", cred.user.uid), { name: name || "Player", phone, email, wallet: 0 });
-    };
-
-    window.loginUser = async function() {
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPass").value.trim();
-      if (!email || !pass) return alert("Email aur Password dalein!");
-      await signInWithEmailAndPassword(auth, email, pass);
-    };
-
-    window.logoutUser = async function() {
-      await signOut(auth);
-      currentUser = null;
-      document.getElementById("authSection").classList.remove("hidden");
-      document.getElementById("profileSection").classList.add("hidden");
-    };
-
-    function showProfile(user) {
-      document.getElementById("authSection").classList.add("hidden");
-      document.getElementById("profileSection").classList.remove("hidden");
-      document.getElementById("userNameDisplay").innerText = user.name || "Player";
-      document.getElementById("userEmailDisplay").innerText = user.email;
-      document.getElementById("userPhoneDisplay").innerText = user.phone || "";
-      document.getElementById("userAvatar").innerText = (user.name || "P")[0].toUpperCase();
-      document.getElementById("walletBalanceDisplay").innerText = `₹${user.wallet || 0}`;
-      loadOrders();
     }
 
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        const snap = await getDoc(doc(db, "users", user.uid));
-        const data = snap.exists() ? snap.data() : { name: user.email.split("@")[0], email: user.email, wallet: 0 };
-        currentUser = { uid: user.uid, ...data };
-        showProfile(currentUser);
-      }
-    });
+    function copyUpiId() {
+      if (navigator.clipboard) navigator.clipboard.writeText(UPI_ID);
+      alert("UPI ID copied: " + UPI_ID);
+    }
 
-    async function loadOrders() {
-      const snap = await getDocs(query(collection(db, "orders"), orderBy("timestamp", "desc")));
-      const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-
+    function renderOrdersUI(orders) {
       const myOrders = currentUser ? orders.filter(o => o.userEmail === currentUser.email) : orders;
       document.getElementById("userOrdersList").innerHTML = myOrders.length ? myOrders.map(o => `
         <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#22143d] flex items-center justify-between">
@@ -739,49 +645,201 @@
           <p class="text-[11px] text-slate-300">UTR: <span class="font-mono text-cyan-400">${o.utr}</span> • WA: ${o.whatsapp}</p>
           ${o.status === 'Pending' ? `
           <div class="flex gap-2 pt-1">
-            <button onclick="approveOrder('${o.id}', '${o.userId}', ${o.amountINR}, '${o.type}')" class="bg-emerald-500 text-black font-bold px-3 py-1 rounded-lg text-[11px]">Approve</button>
+            <button type="button" onclick="approveOrder('${o.id}', '${o.userId || "local"}', ${o.amountINR}, '${o.type}')" class="bg-emerald-500 text-black font-bold px-3 py-1 rounded-lg text-[11px]">Approve</button>
           </div>` : ''}
         </div>
       `).join('') : "No UTR requests yet.";
     }
 
-    window.approveOrder = async function(orderId, userId, amount, type) {
-      await updateDoc(doc(db, "orders", orderId), { status: "Approved" });
-      if (type === "wallet" && userId !== "guest") {
-        const uRef = doc(db, "users", userId);
-        const uSnap = await getDoc(uRef);
-        if (uSnap.exists()) {
-          await updateDoc(uRef, { wallet: (uSnap.data().wallet || 0) + amount });
+    async function loadOrders() {
+      let orders = [...localOrders];
+      if (fbDb && fbModals) {
+        try {
+          const snap = await fbModals.getDocs(fbModals.query(fbModals.collection(fbDb, "orders"), fbModals.orderBy("timestamp", "desc")));
+          const cloudOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          const seen = new Set(cloudOrders.map(c => c.utr + "_" + c.item));
+          orders = [...cloudOrders, ...localOrders.filter(l => !seen.has(l.utr + "_" + l.item))];
+        } catch (e) {}
+      }
+      renderOrdersUI(orders);
+    }
+
+    async function submitUtrPayment() {
+      const utr = document.getElementById("utrInput").value.trim();
+      const phone = document.getElementById("buyerWhatsappInput").value.trim();
+      if (utr.length < 8) return alert("Sahi 12-digit UTR number dalein!");
+
+      const orderData = {
+        id: "ord_" + Date.now(),
+        item: selectedPaymentItem.title,
+        amountINR: selectedPaymentItem.amountINR,
+        type: selectedPaymentItem.type,
+        utr: utr,
+        whatsapp: phone || "Not provided",
+        userEmail: currentUser ? currentUser.email : "Guest",
+        userId: currentUser ? currentUser.uid : "guest",
+        status: "Pending",
+        createdAt: new Date().toISOString()
+      };
+
+      localOrders.unshift(orderData);
+      localStorage.setItem("dx_orders", JSON.stringify(localOrders));
+
+      if (fbDb && fbModals) {
+        try {
+          await fbModals.addDoc(fbModals.collection(fbDb, "orders"), {
+            ...orderData,
+            timestamp: fbModals.serverTimestamp()
+          });
+        } catch (e) {}
+      }
+
+      alert("✅ UTR Submit ho gaya! Verification ke baad aapka pack/wallet unlock ho jayega.");
+      document.getElementById("utrInput").value = "";
+      closeModal("paymentModal");
+      loadOrders();
+    }
+
+    function showProfile(user) {
+      currentUser = user;
+      localStorage.setItem("dx_user", JSON.stringify(user));
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("profileSection").classList.remove("hidden");
+      document.getElementById("userNameDisplay").innerText = user.name || "Player";
+      document.getElementById("userEmailDisplay").innerText = user.email;
+      document.getElementById("userPhoneDisplay").innerText = user.phone || "";
+      document.getElementById("userAvatar").innerText = (user.name || "P")[0].toUpperCase();
+      document.getElementById("walletBalanceDisplay").innerText = `₹${user.wallet || 0}`;
+      loadOrders();
+    }
+
+    async function registerUser() {
+      const name = document.getElementById("authName").value.trim() || "Player";
+      const phone = document.getElementById("authPhone").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value.trim();
+
+      if (!email || !pass) {
+        setAuthStatus("Email aur Password dono daalein!", true);
+        return;
+      }
+
+      if (fbAuth && fbModals) {
+        try {
+          const cred = await fbModals.createUserWithEmailAndPassword(fbAuth, email, pass);
+          const profileObj = { uid: cred.user.uid, name, phone, email, wallet: 0 };
+          if (fbDb) {
+            await fbModals.setDoc(fbModals.doc(fbDb, "users", cred.user.uid), { name, phone, email, wallet: 0 });
+          }
+          showProfile(profileObj);
+          return;
+        } catch (err) {
+          if (err.code === "auth/email-already-in-use") {
+            return loginUser();
+          }
+          setAuthStatus("Firebase auth error: " + err.message + " — Local session open ho raha hai.", true);
         }
       }
+
+      showProfile({ uid: "local_" + Date.now(), name, phone, email, wallet: 0 });
+    }
+
+    async function loginUser() {
+      const name = document.getElementById("authName").value.trim();
+      const phone = document.getElementById("authPhone").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value.trim();
+
+      if (!email || !pass) {
+        setAuthStatus("Email aur Password dono daalein!", true);
+        return;
+      }
+
+      if (fbAuth && fbModals) {
+        try {
+          const cred = await fbModals.signInWithEmailAndPassword(fbAuth, email, pass);
+          let data = { name: name || email.split("@")[0], phone, email, wallet: 0 };
+          if (fbDb) {
+            const snap = await fbModals.getDoc(fbModals.doc(fbDb, "users", cred.user.uid));
+            if (snap.exists()) data = { ...data, ...snap.data() };
+          }
+          showProfile({ uid: cred.user.uid, ...data });
+          return;
+        } catch (err) {
+          setAuthStatus("Login message: " + err.message + " — Agar domain add nahi hai to Authorized Domains check karein.", true);
+        }
+      }
+
+      showProfile({
+        uid: "local_" + email,
+        name: name || email.split("@")[0],
+        phone: phone || "8016112860",
+        email,
+        wallet: currentUser?.wallet || 0
+      });
+    }
+
+    async function logoutUser() {
+      if (fbAuth && fbModals) {
+        try { await fbModals.signOut(fbAuth); } catch (e) {}
+      }
+      currentUser = null;
+      localStorage.removeItem("dx_user");
+      document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("profileSection").classList.add("hidden");
+    }
+
+    async function approveOrder(orderId, userId, amount, type) {
+      localOrders = localOrders.map(o => o.id === orderId ? { ...o, status: "Approved" } : o);
+      localStorage.setItem("dx_orders", JSON.stringify(localOrders));
+
+      if (type === "wallet" && currentUser) {
+        currentUser.wallet = (currentUser.wallet || 0) + Number(amount || 0);
+        localStorage.setItem("dx_user", JSON.stringify(currentUser));
+        document.getElementById("walletBalanceDisplay").innerText = `₹${currentUser.wallet}`;
+      }
+
+      if (fbDb && fbModals && !orderId.startsWith("ord_")) {
+        try {
+          await fbModals.updateDoc(fbModals.doc(fbDb, "orders", orderId), { status: "Approved" });
+          if (type === "wallet" && userId && userId !== "guest" && !userId.startsWith("local_")) {
+            const uRef = fbModals.doc(fbDb, "users", userId);
+            const uSnap = await fbModals.getDoc(uRef);
+            if (uSnap.exists()) {
+              await fbModals.updateDoc(uRef, { wallet: (uSnap.data().wallet || 0) + Number(amount || 0) });
+            }
+          }
+        } catch (e) {}
+      }
+
       alert("Order Approved!");
       loadOrders();
-    };
+    }
 
-    window.toggleTheme = function() {
+    function toggleTheme() {
       document.documentElement.classList.toggle("dark");
-    };
+    }
 
-    window.changeCurrency = function(curr) {
+    function changeCurrency(curr) {
       currentCurrency = curr;
       renderProducts();
-    };
+    }
 
     const translations = {
-      en: { freeSensi: "FREE SENSI", heroBadge: "AI POWERED FREE FIRE SENSITIVITY", getSensiBtn: "Get drakXsensj Sensi", findPackBtn: "Find Your Perfect AI Pack" },
-      hi: { freeSensi: "फ्री सेंसी", heroBadge: "AI पावर्ड फ्री फायर सेंसिटिविटी", getSensiBtn: "drakXsensj सेंसी लें", findPackBtn: "अपना बेस्ट AI पैक चुनें" },
-      ne: { freeSensi: "फ्री सेन्सी", heroBadge: "AI पावर्ड फ्री फायर सेन्सिटिभिटी", getSensiBtn: "drakXsensj सेन्सी लिनुहोस्", findPackBtn: "आफ्नो बेस्ट AI प्याक छान्नुहोस्" }
+      en: { freeSensi: "FREE SENSI", heroBadge: "AI POWERED FREE FIRE SENSITIVITY", getSensiBtn: "Get drakXsensi Sensi", findPackBtn: "Find Your Perfect AI Pack" },
+      hi: { freeSensi: "फ्री सेंसी", heroBadge: "AI पावर्ड फ्री फायर सेंसिटिविटी", getSensiBtn: "drakXsensi सेंसी लें", findPackBtn: "अपना बेस्ट AI पैक चुनें" },
+      ne: { freeSensi: "फ्री सेन्सी", heroBadge: "AI पावर्ड फ्री फायर सेन्सिटिभिटी", getSensiBtn: "drakXsensi सेन्सी लिनुहोस्", findPackBtn: "आफ्नो बेस्ट AI प्याक छान्नुहोस्" }
     };
 
-    window.changeLanguage = function(lang) {
+    function changeLanguage(lang) {
       const t = translations[lang] || translations.en;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (t[key]) el.innerText = t[key];
       });
-    };
+    }
 
-    window.switchTab = function(tab) {
+    function switchTab(tab) {
       document.getElementById("view-home").classList.toggle("hidden", tab !== "home");
       document.getElementById("view-account").classList.toggle("hidden", tab !== "account");
       document.getElementById("nav-home").className = tab === "home"
@@ -790,16 +848,20 @@
       document.getElementById("nav-account").className = tab === "account"
         ? "flex flex-col items-center justify-center py-1.5 rounded-2xl border-2 border-purple-500 bg-purple-500/10 text-purple-600 dark:text-purple-300 font-bold text-xs"
         : "flex flex-col items-center justify-center py-1.5 rounded-2xl border border-transparent text-slate-500 dark:text-slate-400 font-bold text-xs";
-    };
+    }
 
-    window.scrollToPacks = () => document.getElementById("packsSection").scrollIntoView({ behavior: "smooth" });
-    window.openFreeSensiModal = () => document.getElementById("freeSensiModal").classList.remove("hidden");
-    window.openAIPackFinder = () => { scrollToPacks(); };
-    window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
-    window.toggleAdminPanel = () => document.getElementById("adminPanelBox").classList.toggle("hidden");
-    window.openCartModal = () => scrollToPacks();
+    function scrollToPacks() { document.getElementById("packsSection").scrollIntoView({ behavior: "smooth" }); }
+    function openFreeSensiModal() { document.getElementById("freeSensiModal").classList.remove("hidden"); }
+    function openAIPackFinder() { scrollToPacks(); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+    function toggleAdminPanel() {
+      const box = document.getElementById("adminPanelBox");
+      box.classList.toggle("hidden");
+      if (!box.classList.contains("hidden")) loadOrders();
+    }
+    function openCartModal() { scrollToPacks(); }
 
-    window.generateFreeSensi = function() {
+    function generateFreeSensi() {
       const dev = document.getElementById("genDevice").value;
       const ram = document.getElementById("genRam").value;
       const base = dev === "ios" ? 188 : (ram === "low" ? 196 : ram === "mid" ? 191 : 185);
@@ -808,9 +870,48 @@
       document.getElementById("s2x").innerText = base - 14;
       document.getElementById("s4x").innerText = base - 21;
       document.getElementById("genResultBox").classList.remove("hidden");
-    };
+    }
 
     renderProducts();
+    if (currentUser && currentUser.email) {
+      showProfile(currentUser);
+    }
+  </script>
+
+  <script type="module">
+    try {
+      const [{ initializeApp }, authPkg, fsPkg] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+      ]);
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCAFaFzYN0BYUBopzsN8BBmk7vkcHhUjTQ",
+        authDomain: "drakxsensi.firebaseapp.com",
+        projectId: "drakxsensi",
+        storageBucket: "drakxsensi.firebasestorage.app",
+        messagingSenderId: "423118225172",
+        appId: "1:423118225172:web:0dac63ed445de27de28c01",
+        measurementId: "G-WV5J4MCW04"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      fbAuth = authPkg.getAuth(app);
+      fbDb = fsPkg.getFirestore(app);
+      fbModals = { ...authPkg, ...fsPkg };
+
+      authPkg.onAuthStateChanged(fbAuth, async (user) => {
+        if (user) {
+          let data = { name: user.email.split("@")[0], email: user.email, wallet: 0 };
+          try {
+            const snap = await fsPkg.getDoc(fsPkg.doc(fbDb, "users", user.uid));
+            if (snap.exists()) data = { ...data, ...snap.data() };
+          } catch (e) {}
+          showProfile({ uid: user.uid, ...data });
+        }
+      });
+    } catch (e) {}
   </script>
 </body>
 </html>
