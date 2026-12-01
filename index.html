@@ -307,9 +307,15 @@
               </div>
             </div>
 
-            <div>
-              <label class="block text-[11px] text-slate-300 mb-1">Photo URLs (comma se alag karein)</label>
-              <textarea id="editPackImages" rows="2" placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white outline-none"></textarea>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-[11px] text-slate-300">Photo URLs (comma se alag karein)</label>
+                <button type="button" onclick="triggerPhonePhotoPicker()" class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-2.5 py-1 rounded-lg text-[11px] shrink-0 flex items-center gap-1">
+                  <i class="fa-solid fa-image"></i> Choose from Phone
+                </button>
+              </div>
+              <input id="phonePhotoInput" type="file" accept="image/*" class="hidden" onchange="handlePhonePhotoSelected(this)" />
+              <textarea id="editPackImages" rows="2" placeholder="Choose from Phone tap karein ya photo URL paste karein" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white outline-none"></textarea>
             </div>
 
             <div class="flex gap-2 pt-1">
@@ -712,7 +718,7 @@
         submitUtrBtn: "✅ UTR बुझाउनुहोस् र अर्डर प्रमाणित गर्नुहोस्",
         freeGenTitle: "⚡ फ्री AI सेन्सी जेनेरेटर",
         deviceLabel: "डिभाइस प्रकार",
-        ramLabel: "RAM / पर्फर्मेन्स",
+        ramLabel: "RAM / पर्फर्मेंस",
         genBtn: "सेन्सिटिभिटी बनाउनुहोस्",
         genUpsell: "पूरा DPI, फायर बटन साइज र प्रो हेडसटका लागि प्रिमियम प्याक लिनुहोस्।",
         navHome: "होम",
@@ -928,6 +934,41 @@
       document.getElementById("deletePackBtn").classList.add("hidden");
     }
 
+    function triggerPhonePhotoPicker() {
+      const input = document.getElementById("phonePhotoInput");
+      if (input) {
+        input.value = "";
+        input.click();
+      }
+    }
+
+    function handlePhonePhotoSelected(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxWidth = 800;
+          const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          const box = document.getElementById("editPackImages");
+          const currentVal = box.value.trim();
+          box.value = currentVal ? `${currentVal}, ${compressedDataUrl}` : compressedDataUrl;
+          alert("Photo add ho gayi! Ab Save Pack Changes dabayein.");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
     async function saveAdminProduct() {
       const existingId = document.getElementById("editPackId").value.trim();
       const title = document.getElementById("editPackTitle").value.trim();
@@ -966,7 +1007,11 @@
         products.unshift(packObj);
       }
 
-      localStorage.setItem("dx_products", JSON.stringify(products));
+      try {
+        localStorage.setItem("dx_products", JSON.stringify(products));
+      } catch (e) {
+        alert("Photo thodi badi thi isliye local storage mein space kam pada; kam ya chhoti photo rakhein.");
+      }
 
       if (fbDb && fbModals) {
         try {
@@ -1309,7 +1354,7 @@
         const pSnap = await fsPkg.getDocs(fsPkg.collection(fbDb, "products"));
         if (!pSnap.empty) {
           products = pSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-          localStorage.setItem("dx_products", JSON.stringify(products));
+          try { localStorage.setItem("dx_products", JSON.stringify(products)); } catch (e) {}
           renderProducts();
           renderAdminPackList();
         }
