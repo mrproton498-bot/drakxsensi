@@ -209,8 +209,8 @@
             <p id="userPhoneDisplay" class="text-xs text-purple-500 font-semibold">8016112860</p>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2.5 mt-4">
-          <button type="button" id="adminToggleBtn" onclick="toggleAdminPanel()" class="bg-indigo-600 text-white font-bold py-2.5 rounded-xl text-xs" data-i18n="adminPanelBtn">
+        <div id="profileActionGrid" class="grid grid-cols-1 gap-2.5 mt-4">
+          <button type="button" id="adminToggleBtn" onclick="toggleAdminPanel()" class="hidden bg-indigo-600 text-white font-bold py-2.5 rounded-xl text-xs" data-i18n="adminPanelBtn">
             Admin Panel
           </button>
           <button type="button" onclick="logoutUser()" class="bg-rose-500 text-white font-bold py-2.5 rounded-xl text-xs" data-i18n="logoutBtn">
@@ -466,6 +466,7 @@
   <script>
     const UPI_ID = "8016112860-3@ybl";
     const MERCHANT_NAME = "drakXsensi";
+    const ADMIN_EMAILS = ["mrproton498@gmail.com"];
 
     const defaultProducts = [
       {
@@ -738,6 +739,27 @@
     let fbDb = null;
     let fbModals = null;
 
+    function isAdminUser(user = currentUser) {
+      const email = (user && user.email ? user.email : "").trim().toLowerCase();
+      return Boolean(email && ADMIN_EMAILS.includes(email));
+    }
+
+    function updateAdminVisibility() {
+      const adminBtn = document.getElementById("adminToggleBtn");
+      const adminBox = document.getElementById("adminPanelBox");
+      const actionGrid = document.getElementById("profileActionGrid");
+      const allowed = isAdminUser();
+
+      if (adminBtn) adminBtn.classList.toggle("hidden", !allowed);
+      if (actionGrid) {
+        actionGrid.classList.toggle("grid-cols-2", allowed);
+        actionGrid.classList.toggle("grid-cols-1", !allowed);
+      }
+      if (adminBox && !allowed) {
+        adminBox.classList.add("hidden");
+      }
+    }
+
     function tText(key) {
       return (translations[currentLang] && translations[currentLang][key]) || translations.en[key] || key;
     }
@@ -890,7 +912,7 @@
 
     function renderAdminPackList() {
       const listEl = document.getElementById("adminPackList");
-      if (!listEl) return;
+      if (!listEl || !isAdminUser()) return;
       listEl.innerHTML = products.map(p => `
         <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -905,6 +927,7 @@
     }
 
     function loadPackIntoEditor(id) {
+      if (!isAdminUser()) return;
       const p = products.find(item => item.id === id);
       if (!p) return;
       document.getElementById("editorModeLabel").innerText = `Editing: ${p.title}`;
@@ -921,6 +944,7 @@
     }
 
     function resetAdminEditor() {
+      if (!isAdminUser()) return;
       document.getElementById("editorModeLabel").innerText = "Create New Pack";
       document.getElementById("editPackId").value = "";
       document.getElementById("editPackTitle").value = "";
@@ -935,6 +959,7 @@
     }
 
     function triggerPhonePhotoPicker() {
+      if (!isAdminUser()) return;
       const input = document.getElementById("phonePhotoInput");
       if (input) {
         input.value = "";
@@ -943,6 +968,7 @@
     }
 
     function handlePhonePhotoSelected(input) {
+      if (!isAdminUser()) return;
       const file = input && input.files && input.files[0];
       if (!file) return;
 
@@ -970,6 +996,7 @@
     }
 
     async function saveAdminProduct() {
+      if (!isAdminUser()) return alert("Admin access required.");
       const existingId = document.getElementById("editPackId").value.trim();
       const title = document.getElementById("editPackTitle").value.trim();
       const subtitle = document.getElementById("editPackSubtitle").value.trim() || "Custom drakXsensi pack";
@@ -1027,6 +1054,7 @@
     }
 
     async function deleteAdminProduct() {
+      if (!isAdminUser()) return alert("Admin access required.");
       const id = document.getElementById("editPackId").value.trim();
       if (!id || products.length <= 1) return alert("Kam se kam 1 pack hona chahiye.");
       products = products.filter(p => p.id !== id);
@@ -1090,6 +1118,11 @@
           </span>
         </div>
       `).join('') : tText("noOrdersText");
+
+      if (!isAdminUser()) {
+        document.getElementById("adminOrdersList").innerHTML = "";
+        return;
+      }
 
       document.getElementById("adminOrdersList").innerHTML = orders.length ? orders.map(o => `
         <div class="p-3 rounded-xl bg-slate-800 border border-purple-700/40 space-y-1.5">
@@ -1165,6 +1198,7 @@
       document.getElementById("userPhoneDisplay").innerText = user.phone || "";
       document.getElementById("userAvatar").innerText = (user.name || "P")[0].toUpperCase();
       document.getElementById("walletBalanceDisplay").innerText = `₹${user.wallet || 0}`;
+      updateAdminVisibility();
       loadOrders();
       renderAdminPackList();
     }
@@ -1241,11 +1275,13 @@
       }
       currentUser = null;
       localStorage.removeItem("dx_user");
+      updateAdminVisibility();
       document.getElementById("authSection").classList.remove("hidden");
       document.getElementById("profileSection").classList.add("hidden");
     }
 
     async function approveOrder(orderId, userId, amount, type) {
+      if (!isAdminUser()) return alert("Admin access required.");
       localOrders = localOrders.map(o => o.id === orderId ? { ...o, status: "Approved" } : o);
       localStorage.setItem("dx_orders", JSON.stringify(localOrders));
 
@@ -1298,6 +1334,10 @@
     function openAIPackFinder() { scrollToPacks(); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
     function toggleAdminPanel() {
+      if (!isAdminUser()) {
+        document.getElementById("adminPanelBox")?.classList.add("hidden");
+        return;
+      }
       const box = document.getElementById("adminPanelBox");
       box.classList.toggle("hidden");
       if (!box.classList.contains("hidden")) {
@@ -1321,6 +1361,7 @@
 
     const currSel = document.getElementById("currencySelect");
     if (currSel) currSel.value = currentCurrency;
+    updateAdminVisibility();
     applyLanguage(currentLang);
     if (currentUser && currentUser.email) {
       showProfile(currentUser);
@@ -1368,6 +1409,8 @@
             if (snap.exists()) data = { ...data, ...snap.data() };
           } catch (e) {}
           showProfile({ uid: user.uid, ...data });
+        } else {
+          updateAdminVisibility();
         }
       });
     } catch (e) {}
