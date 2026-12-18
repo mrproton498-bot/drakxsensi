@@ -1344,5 +1344,12 @@ admTab=(o=>t=>{o(t);const b=$('.adm-tabs');if(b&&!$('#ctTab'))b.insertAdjacentHT
   +`<p class="note" style="margin-top:14px">Ye sab abhi sirf is phone me dikh raha hai. Customers ko dikhane ke liye "Download content.json" dabao aur us file ko GitHub repo me upload karo (naam content.json hi rakho).</p><div class="row"><button class="btn sm" onclick="ctDl()">Download content.json</button><button class="btn sm alt" onclick="ctReset()">Draft hatao</button></div>`}})(admTab);
 })();
 </script>
+<script>/* ===== v23: pack photo poori dikhe (crop nahi) ===== */
+(function(){
+const rs=renderShop;
+renderShop=function(){rs();$$('#grid .img').forEach(d=>{const m=(d.style.backgroundImage||'').match(/url\(["']?(.*?)["']?\)/);if(!m)return;const i=new Image();i.onload=()=>{if(!i.naturalWidth)return;d.style.height='auto';d.style.aspectRatio=i.naturalWidth+' / '+i.naturalHeight;d.style.maxHeight='300px';d.style.backgroundSize='contain';d.style.backgroundRepeat='no-repeat';d.style.backgroundPosition='center'};i.src=m[1]})};
+$('#q').oninput=renderShop;renderShop();
+})();
+</script>
 </body>
 </html>
