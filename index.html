@@ -736,6 +736,7 @@ function wall(w){$$('[data-w]').forEach(b=>b.classList.toggle('alt',b.dataset.w!
  if(w==='fb'){W.innerHTML=PROOF.map(f=>`<div class="c7"><b>${esc(f.name)}</b> <span class="rt">${'★'.repeat(f.stars)}</span><p>${esc(f.text)}</p></div>`).join('')||'<p class="c7">Customer feedback will appear here.</p>';return}
  W.innerHTML=CLIPS.filter(c=>c.by===w).map(c=>{const y=c.link.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);return `<div class="c7"><b>${esc(c.title)}</b>${y?`<iframe src="https://www.youtube-nocookie.com/embed/${y[1]}" allowfullscreen loading="lazy" title="${esc(c.title)}"></iframe>`:`<br><a href="${esc(c.link)}" target="_blank" rel="noopener">Watch clip</a>`}</div>`}).join('')||'<p class="c7">Clips are coming soon.</p>'}
 $$('[data-w]').forEach(b=>b.onclick=()=>wall(b.dataset.w));wall('me');
+window.wallRe=()=>{const a=document.querySelector('[data-w]:not(.alt)');wall(a?a.dataset.w:'me')};
 
 const P=$('#p7'),say=t=>$('#o7').textContent=t,val=i=>+$('#i'+i).value||0,txt=i=>$('#i'+i).value.trim();
 const pick=a=>a[Math.random()*a.length|0],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -1015,7 +1016,7 @@ body.lowfx .so14 .tr{animation-duration:40s}
 <script>/* ===== v14: rolling social links ===== */
 /* Links ab Admin panel > Settings me daalo. */
 const SOCIAL=[
-{n:'INSTAGRAM',u:'',c:'#ff4f5d',s:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/>'},
+{n:'INSTAGRAM',u:'https://www.instagram.com/drakcanmog',c:'#ff4f5d',s:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/>'},
 {n:'YOUTUBE',u:'',c:'#ff4a3a',s:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>'},
 {n:'TELEGRAM',u:'',c:'#ffae4a',s:'<path d="M21 4L3 11l6 2 2 6 3-4 5 3z"/><path d="M9 13l8-6"/>'}];
 /* Links ab Admin panel > Settings se badalte hain (browser me save hote hain) */
@@ -1030,7 +1031,7 @@ socPaint();
 $('.so14').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.dataset.e==='0'){e.preventDefault();toast('Link abhi set nahi hai')}});
 /* Admin panel: Settings tab me 3 link boxes */
 admTab=(o=>t=>{o(t);if(t==='set'&&!$('#sInsta')){const L=(S.settings.social)||{};$('#admC button[onclick="saveSet()"]').insertAdjacentHTML('beforebegin',`<label>Instagram link</label><input id="sInsta" placeholder="https://instagram.com/yourname" value="${esc(L.instagram||'')}"><label>YouTube link</label><input id="sYt" placeholder="https://youtube.com/@yourchannel" value="${esc(L.youtube||'')}"><label>Telegram link</label><input id="sTg" placeholder="https://t.me/yourchannel" value="${esc(L.telegram||'')}"><label>"Chat on Insta" button link (khali = upar wala Instagram link)</label><input id="sChat" placeholder="https://ig.me/m/yourname" value="${esc(L.chat||'')}">`)}})(admTab);
-saveSet=(o=>function(){const el=[$('#sInsta'),$('#sYt'),$('#sTg')];if(el.every(Boolean)){const bad=[];const v=el.map((x,i)=>{const r=x.value.trim(),f=socFix(r);if(r&&!f)bad.push(['Instagram','YouTube','Telegram'][i]);return f});if(bad.length)return toast(bad.join(', ')+' ka link galat hai');const ch=socFix($('#sChat')?$('#sChat').value:'');if($('#sChat')&&$('#sChat').value.trim()&&!ch)return toast('Chat button ka link galat hai');S.settings.social={instagram:v[0],youtube:v[1],telegram:v[2],chat:ch};SOCIAL.forEach(k=>{k.u=S.settings.social[SOC_KEY[k.n]]||''})}o();socPaint()})(saveSet);
+saveSet=(o=>function(){const el=[$('#sInsta'),$('#sYt'),$('#sTg')];if(el.every(Boolean)){const bad=[];const v=el.map((x,i)=>{const r=x.value.trim(),f=socFix(r);if(r&&!f)bad.push(['Instagram','YouTube','Telegram'][i]);return f});if(bad.length)return toast(bad.join(', ')+' ka link galat hai');const ch=socFix($('#sChat')?$('#sChat').value:'');if($('#sChat')&&$('#sChat').value.trim()&&!ch)return toast('Chat button ka link galat hai');S.settings.social={instagram:v[0],youtube:v[1],telegram:v[2],chat:ch};SOCIAL.forEach(k=>{k.u=S.settings.social[SOC_KEY[k.n]]||(k.n==='INSTAGRAM'?'https://www.instagram.com/drakcanmog':'')})}o();socPaint()})(saveSet);
 })();
 </script>
 
@@ -1158,21 +1159,22 @@ $('.ttl16').insertAdjacentHTML('afterend',`<section class="sh17"><div class="hl1
 <canvas class="lu17" width="360" height="580" role="img" aria-label="Rotating anime figure"></canvas>
 <svg class="fl17" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fg17" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff1f0a"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs><path d="M0 80C6 56 22 56 20 30C34 46 44 60 40 80Z"/><path d="M50 80C56 50 72 46 70 14C88 38 96 56 90 80Z"/><path d="M100 80C108 56 124 52 120 20C140 44 148 58 140 80Z"/><path d="M150 80C158 54 172 50 170 10C190 38 198 56 190 80Z"/><path d="M200 80C208 58 222 54 220 26C236 46 244 60 240 80Z"/><path d="M250 80C256 60 270 56 268 34C282 50 290 62 286 80Z"/></svg>
 <div class="pd17"></div></div><p class="tl17">Make every round count.</p><div class="bt17"><button class="btn" id="shG">Get DrakXsensi ↗</button><button class="btn alt" id="shC">Chat on Insta</button><button class="btn alt" id="shJ">Join Telegram</button></div></section>`);
-$('#shG').onclick=()=>go('shop');$('#shJ').onclick=openTel;$('#shC').onclick=()=>{const L=S.settings.social||{};const u=L.chat||L.instagram;u?open(u,'_blank','noopener'):toast('Instagram link abhi set nahi hai')};
+$('#shG').onclick=()=>go('shop');$('#shJ').onclick=openTel;$('#shC').onclick=()=>{const L=S.settings.social||{};const ig=SOCIAL.find(k=>k.n==='INSTAGRAM');const u=L.chat||(ig&&ig.u);u?open(u,'_blank','noopener'):toast('Instagram link abhi set nahi hai')};
 /* gameplay in action */
 const yt=l=>(l.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
-const clips=(typeof CLIPS!=='undefined'&&CLIPS.length)?CLIPS:[1,2,3].map(n=>({title:'Gameplay clip '+n,link:''}));
+const gpList=()=>{const a=(typeof CLIPS!=='undefined'?CLIPS:[]).filter(c=>c.by!=='customer');return a.length?a:[1,2,3].map(n=>({title:'Gameplay clip '+n,link:''}))};let clips=gpList();
 const slide=c=>{const y=c.link&&yt(c.link);
  const b=y?`<img src="https://img.youtube.com/vi/${y}/hqdefault.jpg" alt="${esc(c.title)}" loading="lazy"><button class="gp-p" data-y="${y}" aria-label="Play ${esc(c.title)}">▶</button>`
  :/\.(mp4|webm)(\?|$)/i.test(c.link||'')?`<video src="${esc(c.link)}" muted loop playsinline controls preload="metadata"></video>`
  :c.link?`<a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">Watch clip ↗</a>`:`<div><div class="gp-p" style="margin:0 auto 8px">▶</div><small class="note">${esc(c.title)}<br>coming soon</small></div>`;
  return `<div class="gs17" aria-label="${esc(c.title)}">${b}</div>`};
 $('.so14').insertAdjacentHTML('afterend',`<section class="gp17"><h2>See DrakXsensi in action</h2><div class="gv17"><span class="gc17" id="gC">1 / ${clips.length}</span><button class="ga17 l" id="gL" aria-label="Previous">‹</button><button class="ga17 r" id="gR" aria-label="Next">›</button><div class="gt17" id="gT">${clips.map(slide).join('')}</div></div><p class="note" style="margin-top:12px">Swipe for more gameplay</p><div class="gd17" id="gD">${clips.map(()=>'<i></i>').join('')}</div><div class="gb17"><button class="btn" id="gV">↗ View Sensitivity Packs</button><button class="btn alt" id="gF">🔍 Find Your Sensi Pack</button></div></section>`);
-const T=$('#gT'),dots=$$('#gD i');let cur=0;
+const T=$('#gT');let dots=$$('#gD i');let cur=0;
 const upd=()=>{cur=Math.max(0,Math.min(Math.round(T.scrollLeft/(T.clientWidth+8)),clips.length-1));$('#gC').textContent=(cur+1)+' / '+clips.length;dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
 T.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
 const to=n=>T.scrollTo({left:Math.max(0,Math.min(n,clips.length-1))*(T.clientWidth+8),behavior:'smooth'});
 $('#gL').onclick=()=>to(cur-1);$('#gR').onclick=()=>to(cur+1);
+window.gpRefresh=()=>{clips=gpList();T.innerHTML=clips.map(slide).join('');$('#gD').innerHTML=clips.map(()=>'<i></i>').join('');dots=$$('#gD i');cur=0;T.scrollLeft=0;upd()};
 T.addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;b.closest('.gs17').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.y}?autoplay=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen title="Gameplay"></iframe>`});
 $('#gV').onclick=()=>go('shop');$('#gF').onclick=()=>{go('shop');setTimeout(()=>{const q=$('#q');q&&q.focus()},250)};
 })();
@@ -1290,5 +1292,30 @@ body{background:#050201!important}
 nav.bot{background:#0a0302c8!important;border-color:#ff7a0033!important}
 header{background:#0a0302b0!important}
 </style>
+<script>/* ===== v22: Admin Gameplay + Customer feedback (content) ===== */
+(function(){
+const KEY='dxContent';
+const loc=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const cur=()=>loc()||{clips:CLIPS.slice(),proof:PROOF.slice()};
+function apply(d){CLIPS.length=0;PROOF.length=0;(d.clips||[]).forEach(x=>CLIPS.push(x));(d.proof||[]).forEach(x=>PROOF.push(x));if(window.gpRefresh)gpRefresh();if(window.wallRe)wallRe()}
+function put(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){toast('Storage full')}apply(d);admTab('ct')}
+/* site start: admin ka draft ho to wo, warna content.json (public) */
+let pub={clips:[],proof:[]};
+fetch('content.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==='object')pub=d}).catch(()=>{}).then(()=>apply(loc()||pub));
+window.ctAdd=()=>{const t=$('#ctT').value.trim(),l=socFix($('#ctL').value);if(!t)return toast('Title likho');if(!l)return toast('Sahi link daalo (YouTube ya video link)');const d=cur();d.clips.push({by:$('#ctB').value,title:t.slice(0,60),link:l});put(d);toast('Clip add ho gayi')};
+window.ctDel=i=>{if(!confirm('Ye clip delete karni hai?'))return;const d=cur();d.clips.splice(i,1);put(d)};
+window.ctAddP=()=>{const n=$('#ctN').value.trim(),x=$('#ctX').value.trim();if(!n||x.length<3)return toast('Naam aur feedback likho');const d=cur();d.proof.push({name:n.slice(0,40),stars:+$('#ctS').value||5,text:x.slice(0,300)});put(d);toast('Feedback add ho gaya')};
+window.ctDelP=i=>{if(!confirm('Ye feedback delete karna hai?'))return;const d=cur();d.proof.splice(i,1);put(d)};
+window.ctDl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cur(),null,1)],{type:'application/json'}));a.download='content.json';a.click()};
+window.ctReset=()=>{if(!confirm('Sirf is phone ka draft hatana hai? Site par content.json wala version wapas aayega.'))return;try{localStorage.removeItem(KEY)}catch(e){}apply(pub);admTab('ct')};
+admTab=(o=>t=>{o(t);const b=$('.adm-tabs');if(b&&!$('#ctTab'))b.insertAdjacentHTML('beforeend','<button class="btn sm alt" id="ctTab" onclick="admTab(\'ct\')">Gameplay</button>');
+ if(t==='ct'){$$('.adm-tabs button').forEach(x=>x.classList.toggle('alt',x.id!=='ctTab'));const d=cur();
+  $('#admC').innerHTML=`<h3>Gameplay clip add karo</h3><label>Kiska gameplay</label><select id="ctB"><option value="me">Mera gameplay</option><option value="customer">Customer gameplay</option></select><label>Title</label><input id="ctT" maxlength="60" placeholder="Booyah clip"><label>YouTube ya video link</label><input id="ctL" placeholder="https://youtu.be/VIDEO_ID"><button class="btn sm" style="margin-top:10px" onclick="ctAdd()">+ Clip add karo</button>`
+  +d.clips.map((c,i)=>`<div class="ord"><b>${esc(c.title)}</b><span>${c.by==='customer'?'Customer':'Mera'} · ${esc(c.link)}</span><button class="btn sm bad" style="width:fit-content" onclick="ctDel(${i})">Delete</button></div>`).join('')
+  +`<h3 style="margin-top:16px">Customer feedback add karo</h3><label>Customer ka naam</label><input id="ctN" maxlength="40"><label>Stars</label><select id="ctS"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label>Unka message (permission se)</label><textarea id="ctX" rows="3" maxlength="300"></textarea><button class="btn sm" style="margin-top:10px" onclick="ctAddP()">+ Feedback add karo</button>`
+  +d.proof.map((f,i)=>`<div class="ord"><b>${esc(f.name)} · ${'★'.repeat(f.stars)}</b><span>${esc(f.text)}</span><button class="btn sm bad" style="width:fit-content" onclick="ctDelP(${i})">Delete</button></div>`).join('')
+  +`<p class="note" style="margin-top:14px">Ye sab abhi sirf is phone me dikh raha hai. Customers ko dikhane ke liye "Download content.json" dabao aur us file ko GitHub repo me upload karo (naam content.json hi rakho).</p><div class="row"><button class="btn sm" onclick="ctDl()">Download content.json</button><button class="btn sm alt" onclick="ctReset()">Draft hatao</button></div>`}})(admTab);
+})();
+</script>
 </body>
 </html>
