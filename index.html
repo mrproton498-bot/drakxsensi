@@ -1068,14 +1068,41 @@ document.body.insertAdjacentHTML('beforeend','<div class="modal" id="mDel"><div 
 const IC={ultra:['⚡','u','ズバッ!'],fast:['🚀','f','シュッ!'],normal:['📦','','ふわっ']};
 const fee=f=>f>0?'₹'+f:'FREE';
 function sum(){const d=cart.del;$('#dlS').innerHTML=`<div class="kv2"><span>${esc(cart.title)}</span><b>₹${cart.pre}</b></div><div class="kv2"><span>${d?esc(d.name):'Delivery'}</span><b>${d?fee(d.fee):'-'}</b></div><div class="kv2 tot"><span>Total (INR, UPI)</span><b>₹${cart.amount}</b></div>`;const g=$('#dlGo');g.disabled=!d;g.textContent=d?'Continue to pay ₹'+cart.amount:'Choose a delivery option'}
-function openDel(){const D=(S.settings.delivery||[]).filter(d=>d.on!==false);if(cart.type==='wallet'||!D.length)return showPay();
+function openDel(){const D=(S.settings.delivery||[]).filter(d=>d.on!==false);if(cart.type==='wallet')return showPay();if(!D.length)return openDev();
  if(cart.pre===undefined)cart.pre=cart.amount;cart.amount=cart.pre;cart.del=null;
  $('#dlL').innerHTML=D.map(d=>{const i=IC[d.id]||['📦','',''];return `<label class="dopt ${i[1]}" data-id="${esc(d.id)}"><input type="radio" name="dl"><span class="ic">${i[0]}</span><span><b>${esc(d.name)}</b><small>${esc(d.eta)}</small></span><span class="pr">${fee(+d.fee)}</span></label>`}).join('');
  $$('#dlL .dopt').forEach(l=>l.onclick=()=>{const d=D.find(x=>x.id===l.dataset.id);$$('#dlL .dopt').forEach(x=>x.classList.remove('sel'));l.classList.add('sel');cart.del={id:d.id,name:d.name,eta:d.eta,fee:+d.fee||0};cart.amount=cart.pre+cart.del.fee;sum();impact((IC[d.id]||[])[2]||'ドン!')});
  sum();openM('mDel')}
-$('#dlGo').onclick=()=>{if(!cart.del)return;closeM('mDel');showPay()};
+/* phone + RAM/ROM step (delivery ke baad, payment se pehle) */
+const PH=[['Samsung',['Galaxy A03','Galaxy A04','Galaxy A05','Galaxy A05s','Galaxy A06','Galaxy A14','Galaxy A15','Galaxy A16','Galaxy A25','Galaxy A34','Galaxy A35','Galaxy A54','Galaxy A55','Galaxy M13','Galaxy M14','Galaxy M15','Galaxy M34','Galaxy M35','Galaxy F14','Galaxy F15','Galaxy S21 FE','Galaxy S22','Galaxy S23','Galaxy S24']],
+['Redmi',['9A','9 Prime','10','10 Prime','12','12C','13','13C','A3','Note 9','Note 10','Note 11','Note 12','Note 13','Note 14']],
+['Xiaomi',['11T','12 Pro','13T','14']],
+['POCO',['C31','C55','C65','M4','M5','M6','X3','X4 Pro','X5','X6','F5','F6']],
+['Realme',['C11','C21Y','C25','C33','C35','C53','C55','C61','C63','Narzo 50','Narzo 60','Narzo 70','8','9','10','11x','12','GT 6T']],
+['Oppo',['A15','A17','A31','A38','A54','A57','A58','A78','F19','F21','Reno 7','Reno 8','Reno 10','Reno 11','Reno 12']],
+['Vivo',['Y12','Y20','Y21','Y22','Y27','Y28','Y36','Y56','T2','T3','V21','V23','V27','V29','V30']],
+['iQOO',['Z6','Z7','Z9','Neo 6','Neo 7','Neo 9','11']],
+['OnePlus',['Nord','Nord CE','Nord CE 2','Nord CE 3','Nord CE 4','9','10R','11','12']],
+['Motorola',['G32','G34','G54','G84','Edge 40']],
+['Infinix',['Smart 7','Smart 8','Hot 10','Hot 11','Hot 12','Hot 20','Hot 30','Hot 40','Note 12']],
+['Tecno',['Spark 8','Spark 10','Spark 20','Pova 3','Pova 4','Pova 5','Camon 20']],
+['itel',['A60','P40','S23']],
+['iPhone',['6s','7','8','X','XR','11','12','13','14','15']],
+['Google Pixel',['6','7','8']],
+['Nothing',['Phone (1)','Phone (2)']]];
+const RAMS=['2 GB','3 GB','4 GB','6 GB','8 GB','12 GB','16 GB'],ROMS=['32 GB','64 GB','128 GB','256 GB','512 GB','1 TB'];
+let dv={label:'',ram:'',rom:''};
+const dcss=document.createElement('style');dcss.textContent='#mDev .dvl{max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:8px}#mDev .dvb b{display:block;margin:8px 4px 2px;color:var(--mut);font-size:12px}#mDev .dvc{display:flex;flex-wrap:wrap;gap:6px}#mDev .dvc button{background:#ffffff0a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:inherit;font:inherit;font-size:13px}#mDev .dvc button.sel{border-color:#ffce5e;background:#ffce5e22;box-shadow:0 0 14px #ffce5e66}#mDev input{width:100%;margin-top:8px}';document.head.appendChild(dcss);
+document.body.insertAdjacentHTML('beforeend','<div class="modal" id="mDev"><div class="sheet"><h2>Which phone do you use? <button class="x" onclick="closeM(\'mDev\')" aria-label="Close">✕</button></h2><p class="note">Pick your phone and its RAM and storage so we can match the settings.</p><input id="dvQ" placeholder="Search your phone (e.g. Redmi, A15)" aria-label="Search phone"><div class="dvl" id="dvL"></div><input id="dvO" placeholder="Phone not in the list? Type its name" maxlength="50" aria-label="Other phone"><label>RAM</label><div class="dvc" id="dvR"></div><label>Storage (ROM)</label><div class="dvc" id="dvM"></div><div class="kv2" style="margin-top:12px"><span>Your phone</span><b id="dvS">-</b></div><button class="btn" id="dvGo" style="width:100%;margin-top:12px" disabled>Choose phone, RAM and storage</button></div></div>');
+function dvSum(){const o=$('#dvO').value.trim();const lab=o||dv.label;dv.cur=lab;const ok=lab&&dv.ram&&dv.rom;$('#dvS').textContent=lab?lab+(dv.ram?' · '+dv.ram:'')+(dv.rom?' / '+dv.rom:''):'-';const g=$('#dvGo');g.disabled=!ok;g.textContent=ok?'Continue to pay ₹'+cart.amount:'Choose phone, RAM and storage'}
+function dvList(){const q=$('#dvQ').value.trim().toLowerCase();$('#dvL').innerHTML=PH.map(([b,ms])=>{const m=ms.filter(x=>(b+' '+x).toLowerCase().includes(q));return m.length?`<div class="dvb"><b>${esc(b)}</b><div class="dvc">${m.map(x=>`<button data-l="${esc(b+' '+x)}" class="${dv.label===b+' '+x&&!$('#dvO').value.trim()?'sel':''}">${esc(x)}</button>`).join('')}</div></div>`:''}).join('')||'<p class="note">Not found. Type your phone name below.</p>';$$('#dvL button').forEach(b=>b.onclick=()=>{dv.label=b.dataset.l;$('#dvO').value='';dvList();dvSum()})}
+function dvChips(id,arr,key){$(id).innerHTML=arr.map(x=>`<button class="${dv[key]===x?'sel':''}">${x}</button>`).join('');$$(id+' button').forEach((b,i)=>b.onclick=()=>{dv[key]=arr[i];dvChips(id,arr,key);dvSum()})}
+$('#dvQ').oninput=dvList;$('#dvO').oninput=()=>{dvList();dvSum()};
+function openDev(){const u=me(),p=u&&S.devPref&&S.devPref[u.phone];if(p)dv=Object.assign({label:'',ram:'',rom:''},p);else dv={label:'',ram:'',rom:''};$('#dvQ').value='';$('#dvO').value=PH.some(([b,ms])=>ms.some(x=>b+' '+x===dv.label))?'':(dv.label||'');dvList();dvChips('#dvR',RAMS,'ram');dvChips('#dvM',ROMS,'rom');dvSum();openM('mDev')}
+$('#dvGo').onclick=()=>{dvSum();if(!dv.cur||!dv.ram||!dv.rom)return;cart.phone={label:dv.cur+' ('+dv.ram.replace(' ','')+'/'+dv.rom.replace(' ','')+')',ram:dv.ram,rom:dv.rom};const u=me();if(u){S.devPref=S.devPref||{};S.devPref[u.phone]={label:dv.cur,ram:dv.ram,rom:dv.rom};save()}closeM('mDev');showPay()};
+$('#dlGo').onclick=()=>{if(!cart.del)return;closeM('mDel');openDev()};
 $('#tGo').onclick=()=>{if(!$('#tOk').checked)return;cart.termsAt=new Date().toISOString();closeM('mTerms');openDel()};
-const no=newOrder;newOrder=function(x){return no(Object.assign({title:cart.title+(cart.del?' · '+cart.del.name+' ('+cart.del.eta+')':''),delivery:cart.del||null},x))};
+const no=newOrder;newOrder=function(x){return no(Object.assign({title:cart.title+(cart.del?' · '+cart.del.name+' ('+cart.del.eta+')':'')+(cart.phone?' · '+cart.phone.label:''),delivery:cart.del||null,device:cart.phone||null},x))};
 const sp=showPay;showPay=function(){sp();if(cart.del)$('#pTitle').textContent=cart.title+' · '+cart.del.name};
 const cf=confetti;confetti=function(){impact('ドン!');cf()};
 /* admin: delivery prices */
