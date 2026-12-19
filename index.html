@@ -358,13 +358,22 @@ const defaults={
  settings:{upi:'8016112860-3@ybl',wa:'918016112860',adminPw:'admin123',support:'Need help? Message us on WhatsApp, 24x7. Include your UTR if it is about a payment.',stats:[['1700+','Players'],['4.8','Avg rating'],['24x7','Support']],
   rates:{INR:1,NPR:1.6,USD:0.012}},
  packs:[
-  {id:'p1',name:'Pro Android Pack',sub:'Drag control + headshot presets',price:249,old:499,tag:'50% OFF',cat:'Android',tier:'PRO',img:'',link:'',active:true},
-  {id:'p2',name:'iOS Precision Pack',sub:'Tuned for iPhone refresh rates',price:299,old:599,tag:'50% OFF',cat:'iOS',tier:'PRO',img:'',link:'',active:true},
-  {id:'p3',name:'Low-end Booster',sub:'Smooth play on 2GB-4GB RAM',price:149,old:299,tag:'HOT',cat:'FPS Boost',tier:'LITE',img:'',link:'',active:true}],
+  {id:'a1',name:'DrakXsensi Basic (Android)',sub:'Smooth drag + headshot basics, DPI included',price:199,old:299,tag:'',cat:'Android',tier:'BASIC',img:'/1796181203814.png,/IMG-20261201-WA1253.jpg',link:'',active:true},
+  {id:'a2',name:'DrakXsensi Advanced (Android)',sub:'Sharper drag, scope-wise sensi + DPI tuning',price:349,old:599,tag:'',cat:'Android',tier:'ADVANCED',img:'/file_0000000033c8820aa2c3bc67c71da98e.png,/file_000000004700821190e65de3ad3b9191.png',link:'',active:true},
+  {id:'a3',name:'DrakXsensi Premium (Android)',sub:'Pro-level sensi for every scope + DPI + HUD tips',price:599,old:749,tag:'',cat:'Android',tier:'PREMIUM',img:'/1796181315707.png,/file_00000000ceec8211a60cbd4d56a0dc93.png',link:'',active:true},
+  {id:'a4',name:'DrakXsensi Customized (Android)',sub:'Made for your phone and playstyle, DPI included',price:999,old:1499,tag:'',cat:'Android',tier:'CUSTOM',img:'/file_000000002b248211936081c775f8f9f3.png',link:'',active:true},
+  {id:'i1',name:'DrakXsensi Basic (iOS)',sub:'Clean sensi + head tracking basics for iPhone',price:199,old:299,tag:'',cat:'iOS',tier:'BASIC',img:'/file_000000004adc820a83d7b633424ff892.png,/file_0000000094508211b980de504ae8e15d.png',link:'',active:true},
+  {id:'i2',name:'DrakXsensi Advanced (iOS)',sub:'Tuned head tracking + scope-wise sensi',price:349,old:599,tag:'',cat:'iOS',tier:'ADVANCED',img:'/file_000000001550820aa65e32660fee1d14.png,/file_00000000d71c8211b58be875ab83a916.png',link:'',active:true},
+  {id:'i3',name:'DrakXsensi Premium (iOS)',sub:'Pro iPhone tuning: head tracking, aim assist + refresh rate',price:599,old:749,tag:'',cat:'iOS',tier:'PREMIUM',img:'/file_00000000aec0820a9e20b3097fb0f5b7.png,/file_00000000ee18821184e3de621fcecfeb.png',link:'',active:true},
+  {id:'i4',name:'DrakXsensi Customized (iOS)',sub:'Made for your iPhone and playstyle, head tracking included',price:999,old:1499,tag:'',cat:'iOS',tier:'CUSTOM',img:'/file_0000000097b4821191c6dbfc0dddcdb9.png,/file_00000000c840820a940d83d39eabb2e7.png',link:'',active:true},
+  {id:'f1',name:'FPS Booster',sub:'Cuts lag for smoother play on low RAM phones',price:49,old:99,tag:'',cat:'FPS Boost',tier:'LITE',img:'/IMG-20261201-WA1015.jpg',link:'',active:true},
+  {id:'f2',name:'FPS Stabilizer',sub:'Keeps FPS steady during fights and scopes',price:99,old:249,tag:'',cat:'FPS Boost',tier:'LITE',img:'/IMG-20261201-WA1015.jpg',link:'',active:true}],
+ packsV:3,
  orders:[],users:[],session:null,lang:'en',cur:'INR'
 };
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||structuredClone(defaults)}catch(e){S=structuredClone(defaults)}
 S.settings=Object.assign({},defaults.settings,S.settings);
+if(S.packsV!==defaults.packsV){S.packs=structuredClone(defaults.packs);S.packsV=defaults.packsV;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage full or blocked')}};
 const T={en:{h1:'Free Fire sensi that <em>locks on</em>',sub:'Settings tuned by device and RAM for Android and iPhone. Try the free generator, or get a full pack with DPI, button size and headshot presets.',shop:'Browse packs',gen:'Free sensi generator',packs:'drakXsensi Sensi Packs',buy:'Buy now'},
  hi:{h1:'Free Fire sensi जो <em>सीधा लॉक</em> करे',sub:'Android और iPhone के लिए डिवाइस और RAM के हिसाब से सेटिंग्स। फ्री जनरेटर आज़माएँ या पूरा पैक लें।',shop:'पैक देखें',gen:'फ्री सेंसी जनरेटर',packs:'drakXsensi सेंसी पैक',buy:'अभी खरीदें'},
@@ -578,7 +587,9 @@ function showPay(){
 function submitUtr(){const u=$('#pUtr').value.trim();
  if(!/^\d{12}$/.test(u))return toast('UTR must be exactly 12 digits');
  if(S.orders.some(o=>o.utr===u))return toast('This UTR was already used');
- newOrder({items:cart.items||null,utr:u,ref:cart.ref,coupon:cart.coupon||null,termsAt:cart.termsAt,termsV:TERMS_V});closeM('mPay');afterOrder();confetti();toast('Submitted. Waiting for verification');go('acc')}
+ const od=newOrder({items:cart.items||null,utr:u,ref:cart.ref,coupon:cart.coupon||null,termsAt:cart.termsAt,termsV:TERMS_V});
+ try{const us=me(),m='NEW PAYMENT - drakXsensi\nOrder: '+od.id+'\nItem: '+od.title+'\nAmount: Rs '+od.amount+'\nUTR: '+u+'\nName: '+(us&&us.name?us.name:'-')+'\nPhone: '+(us&&us.phone?us.phone:'-');window.open('https://wa.me/'+S.settings.wa+'?text='+encodeURIComponent(m),'_blank')}catch(e){}
+ closeM('mPay');afterOrder();confetti();toast('Submitted. Tap Send on WhatsApp so we can verify your payment');go('acc')}
 function payWallet(){const u=me();if((u.wallet||0)<cart.amount)return toast('Not enough balance');u.wallet-=cart.amount;newOrder({items:cart.items||null,status:'approved',utr:'WALLET',coupon:cart.coupon||null,termsAt:cart.termsAt,termsV:TERMS_V});closeM('mPay');afterOrder();confetti();toast('Paid from wallet');go('acc')}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:300';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d'),K=['#fa7558','#f3b31d','#feaca9','#a3e635','#ffffff'],P=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight*.62,vx:(Math.random()-.5)*15,vy:-Math.random()*17-4,s:5+Math.random()*5,c:K[Math.random()*5|0],r:Math.random()*6}));let f=0;(function a(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});++f<130?requestAnimationFrame(a):c.remove()})()}
 /* Shop: sort, saved hearts */
@@ -1351,6 +1362,13 @@ const rs=renderShop;
 renderShop=function(){rs();$$('#grid .img').forEach(d=>{const m=(d.style.backgroundImage||'').match(/url\(["']?(.*?)["']?\)/);if(!m)return;const i=new Image();i.onload=()=>{if(!i.naturalWidth)return;d.style.height='auto';d.style.aspectRatio=i.naturalWidth+' / '+i.naturalHeight;d.style.maxHeight='300px';d.style.backgroundSize='contain';d.style.backgroundRepeat='no-repeat';d.style.backgroundPosition='center'};i.src=m[1]})};
 $('#q').oninput=renderShop;renderShop();
 })();
+</script>
+<script>/* swipe photos on pack cards (packs with 2+ photos) */
+(function(){const grid=document.getElementById('grid');if(!grid)return;
+const css=document.createElement('style');css.textContent='.pack .img.sw{background-image:none!important}.pack .img .sws{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pack .img .sws::-webkit-scrollbar{display:none}.pack .img .sws img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}.pack .img .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;gap:5px;justify-content:center;z-index:3;pointer-events:none}.pack .img .dots i{width:6px;height:6px;border-radius:99px;background:#ffffff77}.pack .img .dots i.on{background:#fff;width:16px}.pack .img .tag,.pack .img .tier,.pack .img .heart{z-index:4}';
+document.head.appendChild(css);
+function enh(){grid.querySelectorAll('.pack .img:not(.sw)').forEach(el=>{const h=el.querySelector('.heart');if(!h)return;const p=S.packs.find(x=>x.id===h.dataset.h);if(!p||!p.img)return;const u=p.img.split(',').map(x=>x.trim()).filter(Boolean);if(u.length<2)return;el.classList.add('sw');const w=document.createElement('div');w.className='sws';w.innerHTML=u.map(x=>'<img loading="lazy" alt="" src="'+esc(x)+'">').join('');const d=document.createElement('div');d.className='dots';d.innerHTML=u.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');el.insertBefore(w,el.firstChild);el.appendChild(d);w.addEventListener('scroll',()=>{const i=Math.round(w.scrollLeft/w.clientWidth);[...d.children].forEach((c,j)=>c.classList.toggle('on',i===j))},{passive:true})})}
+new MutationObserver(enh).observe(grid,{childList:true});enh()})();
 </script>
 </body>
 </html>
