@@ -735,7 +735,7 @@ let z=get('dxfz',0);const fz=()=>document.documentElement.style.fontSize=[100,11
 <script>/* ===== v7: gameplay wall + 20 tools ===== */
 /* YAHAN APNA CONTENT DALEIN. Sirf asli clips aur asli feedback (customer ki permission se).
    Example: {by:'me', title:'Booyah clip', link:'https://youtu.be/VIDEO_ID'}  by: 'me' ya 'customer' */
-const CLIPS=[];
+const CLIPS=[{by:'me',title:'1v1',link:'https://www.instagram.com/reel/DTUM5eWj_2b/'},{by:'me',title:'Some clips',link:'https://www.instagram.com/reel/DgHwMtKvZ-W/'}];
 /* Example: {name:'Customer ka naam', stars:5, text:'Unka message'} */
 const PROOF=[];
 (function(){
@@ -1171,6 +1171,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#ffc
 .gp17 .gc17{position:absolute;left:16px;top:16px;z-index:3;padding:4px 12px;border-radius:99px;background:#2b1404cc;border:1px solid #ffae4a88;font:700 .85rem Orbitron,sans-serif}
 .gp17 .ga17{position:absolute;top:50%;z-index:3;width:42px;height:42px;margin-top:-21px;border-radius:50%;border:1px solid #ffce7f;background:#2b1404cc;color:#ffffff;font-size:1.2rem;box-shadow:0 0 16px #ffae4a88}.gp17 .ga17.l{left:14px}.gp17 .ga17.r{right:14px}
 .gp17 .gd17{display:flex;gap:7px;justify-content:center;margin:12px 0}.gp17 .gd17 i{width:9px;height:9px;border-radius:50%;background:#ffae4a44}.gp17 .gd17 i.on{width:30px;border-radius:99px;background:#ffce5e;box-shadow:0 0 10px #ffce5e}
+.gp17 .gt17{align-items:flex-start}.gp17 .gs17.ig{aspect-ratio:auto;height:min(560px,150vw)}
 .gp17 .gb17{display:grid;gap:10px;max-width:320px;margin:14px auto 0}
 </style>
 <script>/* ===== v18: calm theme, Luffy cutout hero, gameplay, tidy header ===== */
@@ -1202,11 +1203,12 @@ $('#shG').onclick=()=>go('shop');$('#shJ').onclick=openTel;$('#shC').onclick=()=
 /* gameplay in action */
 const yt=l=>(l.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
 const gpList=()=>{const a=(typeof CLIPS!=='undefined'?CLIPS:[]).filter(c=>c.by!=='customer');return a.length?a:[1,2,3].map(n=>({title:'Gameplay clip '+n,link:''}))};let clips=gpList();
-const slide=c=>{const y=c.link&&yt(c.link);
+const slide=c=>{const y=c.link&&yt(c.link);const ig=!y&&c.link&&((c.link.match(/instagram\.com\/(?:reels?|p|tv)\/([\w-]+)/)||[])[1]);
  const b=y?`<img src="https://img.youtube.com/vi/${y}/hqdefault.jpg" alt="${esc(c.title)}" loading="lazy"><button class="gp-p" data-y="${y}" aria-label="Play ${esc(c.title)}">▶</button>`
+ :ig?`<iframe src="https://www.instagram.com/reel/${ig}/embed/" loading="lazy" allowfullscreen scrolling="no" title="${esc(c.title)}"></iframe>`
  :/\.(mp4|webm)(\?|$)/i.test(c.link||'')?`<video src="${esc(c.link)}" muted loop playsinline controls preload="metadata"></video>`
  :c.link?`<a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">Watch clip ↗</a>`:`<div><div class="gp-p" style="margin:0 auto 8px">▶</div><small class="note">${esc(c.title)}<br>coming soon</small></div>`;
- return `<div class="gs17" aria-label="${esc(c.title)}">${b}</div>`};
+ return `<div class="gs17${ig?' ig':''}" aria-label="${esc(c.title)}">${b}</div>`};
 $('.so14').insertAdjacentHTML('afterend',`<section class="gp17"><h2>See DrakXsensi in action</h2><div class="gv17"><span class="gc17" id="gC">1 / ${clips.length}</span><button class="ga17 l" id="gL" aria-label="Previous">‹</button><button class="ga17 r" id="gR" aria-label="Next">›</button><div class="gt17" id="gT">${clips.map(slide).join('')}</div></div><p class="note" style="margin-top:12px">Swipe for more gameplay</p><div class="gd17" id="gD">${clips.map(()=>'<i></i>').join('')}</div><div class="gb17"><button class="btn" id="gV">↗ View Sensitivity Packs</button><button class="btn alt" id="gF">🔍 Find Your Sensi Pack</button></div></section>`);
 const T=$('#gT');let dots=$$('#gD i');let cur=0;
 const upd=()=>{cur=Math.max(0,Math.min(Math.round(T.scrollLeft/(T.clientWidth+8)),clips.length-1));$('#gC').textContent=(cur+1)+' / '+clips.length;dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
@@ -1339,7 +1341,7 @@ const cur=()=>loc()||{clips:CLIPS.slice(),proof:PROOF.slice()};
 function apply(d){CLIPS.length=0;PROOF.length=0;(d.clips||[]).forEach(x=>CLIPS.push(x));(d.proof||[]).forEach(x=>PROOF.push(x));if(window.gpRefresh)gpRefresh();if(window.wallRe)wallRe()}
 function put(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){toast('Storage full')}apply(d);admTab('ct')}
 /* site start: admin ka draft ho to wo, warna content.json (public) */
-let pub={clips:[],proof:[]};
+let pub={clips:CLIPS.slice(),proof:PROOF.slice()};
 fetch('content.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d==='object')pub=d}).catch(()=>{}).then(()=>apply(loc()||pub));
 window.ctAdd=()=>{const t=$('#ctT').value.trim(),l=socFix($('#ctL').value);if(!t)return toast('Title likho');if(!l)return toast('Sahi link daalo (YouTube ya video link)');const d=cur();d.clips.push({by:$('#ctB').value,title:t.slice(0,60),link:l});put(d);toast('Clip add ho gayi')};
 window.ctDel=i=>{if(!confirm('Ye clip delete karni hai?'))return;const d=cur();d.clips.splice(i,1);put(d)};
